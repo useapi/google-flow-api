@@ -1,6 +1,6 @@
-# Nano Banana 2.1 & Nano Banana Pro images — Google Flow API batch generation (Node.js & Python)
+# Nano Banana 3, 2.1 & 2 Lite images — Google Flow API batch generation (Node.js & Python)
 
-Batch-generate images with Nano Banana 2.1 (`nano-banana-2`), Nano Banana Pro (`nano-banana-pro`, Gemini 3 Pro Image), and Nano Banana 2 Lite (`nano-banana-2-lite`, Gemini 3.1 Flash-Lite Image) through the [Google Flow API](https://useapi.net/docs/api-google-flow-v1?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api).
+Batch-generate images with Nano Banana 3 (`nano-banana-3`, the default, released in Google Flow on December 8, 2026), Nano Banana 2.1 (`nano-banana-2`), and Nano Banana 2 Lite (`nano-banana-2-lite`, Gemini 3.1 Flash-Lite Image) through the [Google Flow API](https://useapi.net/docs/api-google-flow-v1?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api).
 
 Full walkthrough: **[How to Generate Nano Banana 2.1 & Nano Banana Pro Images via the Google Flow API](https://useapi.net/docs/articles/google-flow-images-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)** — June 15, 2026 (October 20, 2026)
 
@@ -23,9 +23,9 @@ python3 ./google-flow-images.py <API_TOKEN> <EMAIL> [PROMPTS_FILE]
 
 ## Prompts
 
-`prompts.json` is an array of prompt objects — `prompt` is the only required field; everything else falls back to the API defaults (model `nano-banana-2-lite`, four variations, 16:9). Supported models are `nano-banana-2-lite`, `nano-banana-2`, and `nano-banana-pro`. `imagen-4` is still accepted as a deprecated alias for `nano-banana-2-lite` (Google removed Imagen from Flow in July 2026).
+`prompts.json` is an array of prompt objects — `prompt` is the only required field; everything else falls back to the defaults (model `nano-banana-3`, four variations, 16:9, 1k). Supported models are `nano-banana-3`, `nano-banana-2`, `nano-banana-2-lite` and `nano-banana-pro`. Google offers Nano Banana Pro on Google AI Ultra only until December 22, 2026: on every other plan, and on Ultra from that day, `nano-banana-pro` runs as `nano-banana-3`. With `nano-banana-3`, `resolution` takes `1k` (default) or `2k` (a paid Google AI plan) and `thinkingLevel` takes `low`, `medium` (default) or `high` (`medium` only on a free account). `imagen-4` is still accepted as a deprecated alias for `nano-banana-2-lite` (Google removed Imagen from Flow in July 2026).
 
-- **Image-to-image:** pass a **local file path** as `reference_1` (uploaded automatically — PNG, JPEG or WebP). All three models accept up to 10 references (`reference_1`…`reference_10`).
+- **Image-to-image:** pass a **local file path** as `reference_1` (uploaded automatically — PNG, JPEG or WebP). `nano-banana-3` accepts up to 14 references (`reference_1`…`reference_14`), the other models up to 10.
 
 Every parameter is documented on [POST /images](https://useapi.net/docs/api-google-flow-v1/post-google-flow-images?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api). Local reference paths in `prompts.json` (e.g. `./reference_image.jpeg`) are inputs **you** supply — they are not included in this repo.
 

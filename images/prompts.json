@@ -1,24 +1,24 @@
 [
     {
-        "prompt": "By default the nano-banana-2-lite model generates 4 image variations at 16:9."
+        "prompt": "By default the nano-banana-3 model (Nano Banana 3) generates 4 image variations at 16:9, at 1k."
     },
     {
-        "model": "nano-banana-pro",
+        "model": "nano-banana-3",
         "aspectRatio": "1:1",
         "count": 2,
         "seed": 123456,
-        "prompt": "Nano Banana Pro (Gemini 3 Pro Image), two square variations. For all parameters see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images"
+        "prompt": "Nano Banana 3, two square variations. On a paid Google AI plan add \"resolution\": \"2k\" for larger images. For all parameters see https://useapi.net/docs/api-google-flow-v1/post-google-flow-images"
     },
     {
         "model": "nano-banana-2",
         "aspectRatio": "auto",
         "reference_1": "./reference_image.jpeg",
-        "prompt": "Image-to-image: pass a local reference file as reference_1 (uploaded automatically). auto aspect ratio derives from the first reference. All three models accept up to 10 references."
+        "prompt": "Image-to-image: pass a local reference file as reference_1 (uploaded automatically). auto aspect ratio derives from the first reference. nano-banana-3 accepts up to 14 references, the other models 10."
     },
     {
         "model": "nano-banana-2-lite",
         "aspectRatio": "9:16",
         "count": 4,
-        "prompt": "Nano Banana 2 Lite portrait. Other models (nano-banana-2, nano-banana-pro) are selectable via the model field — see the POST /images docs."
+        "prompt": "Nano Banana 2 Lite portrait. Other models (nano-banana-3, nano-banana-2) are selectable via the model field — see the POST /images docs."
     }
 ]

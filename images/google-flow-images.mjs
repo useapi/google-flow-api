@@ -1,9 +1,9 @@
 /*
 
-Script version 1.2, September 11, 2026
+Script version 1.3, December 8, 2026
 
 Script to batch-generate images using prompts with the Google Flow API by useapi.net
-Uses the synchronous POST /images endpoint (default model: nano-banana-2-lite) and saves each image from fifeUrl, or from encodedImage when fifeUrl is absent.
+Uses the synchronous POST /images endpoint (default model: nano-banana-3) and saves each image from fifeUrl, or from encodedImage when fifeUrl is absent.
 For more details visit https://useapi.net/docs/api-google-flow-v1/post-google-flow-images
 
 Installation Instructions:
@@ -35,6 +35,7 @@ This command executes the script using API token user:1234-abcdefhijklmnopqrstuv
 
 Changelog:
 ==========
+- December 8, 2026: Default model is now nano-banana-3 (Nano Banana 3, released in Google Flow that day: every plan, no Flow credits). Passes resolution (1k or 2k, 2k on a paid Google AI plan) and thinkingLevel, and up to 14 references (reference_1 to reference_14, nano-banana-3 only).
 
 - June 15, 2026: Initial release.
 - September 10, 2026: Default model is now nano-banana-2-lite (Google removed Imagen from Flow, and imagen-4 now maps to nano-banana-2-lite). Saves encodedImage when fifeUrl is absent, and accepts .jpg reference images.
@@ -49,7 +50,7 @@ import { writeFile } from 'node:fs/promises';
 // Constants
 const ERRORS_FILE = 'google-flow-images_errors.txt';
 const DEFAULT_PROMPTS_FILE = 'prompts.json';
-const DEFAULT_MODEL = 'nano-banana-2-lite';
+const DEFAULT_MODEL = 'nano-banana-3';
 const SLEEP_429 = 30 * 1000; // in milliseconds
 
 const urlAccounts = 'https://api.useapi.net/v1/google-flow/accounts';
@@ -60,7 +61,7 @@ const urlUploadAsset = 'https://api.useapi.net/v1/google-flow/assets/';
 const supportedFileExtensions = ['png', 'jpg', 'jpeg', 'webp'];
 
 // reference_1 .. reference_10 are accepted by POST /images.
-const referenceParams = Array.from({ length: 10 }, (_, i) => `reference_${i + 1}`);
+const referenceParams = Array.from({ length: 14 }, (_, i) => `reference_${i + 1}`);
 
 // { filename: mediaGenerationId }
 const uploadedFiles = {};
@@ -305,7 +306,7 @@ async function execute(apiToken, email, promptFile) {
 
     // Parameters accepted by this script for the POST /images endpoint.
     // See https://useapi.net/docs/api-google-flow-v1/post-google-flow-images for every model's full parameter set.
-    const supportedParams = ['model', 'prompt', 'aspectRatio', 'count', 'seed', ...referenceParams];
+    const supportedParams = ['model', 'prompt', 'aspectRatio', 'count', 'seed', 'resolution', 'thinkingLevel', ...referenceParams];
 
     const invalidKeys = (prompt) => Object.keys(prompt).filter(key => !key.startsWith('__') && !supportedParams.includes(key))
 
