@@ -25,6 +25,8 @@ Each example ships JavaScript and Python implementations (`.mjs` and `.py`) driv
 
 Swap the person or the product in a video you filmed, or restyle it with a prompt: [How to Swap a Person or Product in Your Own Video with AI](https://useapi.net/docs/articles/swap-person-or-product-in-video-api) runs the same clip through Google Flow, HappyWan, Kling and PixVerse, with the price of an 8-second edit and curl for each.
 
+The article in other languages: [中文](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-zh) · [日本語](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-ja) · [Português](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-pt) · [Español](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-es) · [Tiếng Việt](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-vi) · [Bahasa Indonesia](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-id) · [ไทย](https://useapi.net/docs/articles/swap-person-or-product-in-video-api-th).
+
 Veo 3.1 Fast, Quality and Omni 1.1 Flash retire in Google Flow on December 5, 2026. The examples use `veo-3.1-lite` and `omni-flash-1.2`; the two n8n templates are live on n8n.io and still list the older models.
 
 ## Quick start
