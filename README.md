@@ -23,6 +23,8 @@ Each example ships JavaScript and Python implementations (`.mjs` and `.py`) driv
 | [`n8n/ugc-ad-factory.json`](./n8n/ugc-ad-factory.json) | Ready-to-import **n8n** form workflow that builds a whole **UGC video ad** with **Omni 1.1 Flash**: pick or re-roll at every step, upload your own product photos, 1–5 products, 1080p | [Make UGC video ads in n8n](https://useapi.net/docs/articles/google-flow-n8n-ugc-ads?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) | October 3, 2026 (October 20, 2026) |
 | [`skills/omni-flash-video/`](./skills/omni-flash-video) | **Agent skill** for Claude Code, Codex and Cursor: ask for a clip and the agent makes it with **Omni 1.2 Flash** or **Veo 3.1 Lite** (dialogue, voices, reference images, first/last frames) and downloads the `.mp4`. Install: `npx skills add useapi/google-flow-api --skill omni-flash-video` | [SKILL.md](./skills/omni-flash-video/SKILL.md) |
 
+Swap the person or the product in a video you filmed, or restyle it with a prompt: [How to Swap a Person or Product in Your Own Video with AI](https://useapi.net/docs/articles/swap-person-or-product-in-video-api) runs the same clip through Google Flow, HappyWan, Kling and PixVerse, with the price of an 8-second edit and curl for each.
+
 Veo 3.1 Fast, Quality and Omni 1.1 Flash retire in Google Flow on December 5, 2026. The examples use `veo-3.1-lite` and `omni-flash-1.2`; the two n8n templates are live on n8n.io and still list the older models.
 
 ## Quick start
