@@ -1,4 +1,5 @@
 import json, os, sys
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 # Sends brief.txt (or the file named as the first argument) to Google Flow Agent
@@ -14,4 +15,7 @@ request = Request(
     },
     method="POST",
 )
-print(json.load(urlopen(request))["chatId"])
+try:
+    print(json.load(urlopen(request))["chatId"])
+except HTTPError as error:
+    sys.exit(f"HTTP {error.code}: {error.read().decode('utf-8', 'replace')}")
