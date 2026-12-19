@@ -28,7 +28,7 @@ python3 ./collect.py "<chatId from send.py>"
 
 Edit `brief.txt` to make your own set. Keep its structure: the plan first, what changes, what stays, the text on the image and the list at the end. To fix several images at once, send one more message to the same chat with [`POST /agent/chats/chatId/messages`](https://useapi.net/docs/api-google-flow-v1/post-google-flow-agent-chats-chatId-messages?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) and run `collect.py` again in a new folder. It downloads the images of the last message. The article shows an example.
 
-If the script stops with an error, look up its code in [Errors](https://useapi.net/docs/api-google-flow-v1/agent?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#errors). You can run `collect.py` again with the same `chatId` at any time.
+The script waits and tries again when the API is busy or the connection drops. If it stops with an error, look up its code in [Errors](https://useapi.net/docs/api-google-flow-v1/agent?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#errors). You can run `collect.py` again with the same `chatId` at any time.
 
 ---
 
