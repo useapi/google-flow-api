@@ -1,4 +1,5 @@
 import json, os, sys, time
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -15,7 +16,7 @@ def get(url, headers={}):
             if wait is None or error.code != 429 and error.code < 500:
                 sys.exit(f"HTTP {error.code}: {error.read().decode(errors='replace')[:500]}")
             wait = max(wait, int(error.headers.get("Retry-After", 0)))
-        except OSError as error:
+        except (OSError, IncompleteRead) as error:
             if wait is None:
                 sys.exit(f"No connection: {error}")
         time.sleep(wait)
