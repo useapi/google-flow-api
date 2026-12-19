@@ -18,7 +18,7 @@ def get(url, headers={}):
             wait = max(wait, int(error.headers.get("Retry-After", 0)))
         except (OSError, IncompleteRead) as error:
             if wait is None:
-                sys.exit(f"No connection: {error}")
+                sys.exit(f"Connection failed: {error}")
         time.sleep(wait)
 
 while True:
