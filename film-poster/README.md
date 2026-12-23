@@ -2,7 +2,7 @@
 
 Make a photo with Nano Banana 3, split it into layers, recolor one layer and build a film poster whose title is real, editable text, through the [Google Flow API](https://useapi.net/docs/api-google-flow-v1?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api). The script ends with the same poster in English, Spanish and Japanese.
 
-Full walkthrough: **[Turn One Photo into a Film Poster You Can Edit, with One API](https://useapi.net/docs/articles/photo-to-editable-poster-api?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)**
+Full walkthrough: **[Google Flow Tools: a film poster you can edit](https://useapi.net/docs/api-google-flow-v1/tools?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#a-film-poster-you-can-edit)**
 
 <img src="https://media.useapi.net/google-flow/2026-12-23-film-poster-article/thats-my-fish-poster.jpg" alt="Film poster: a woman in a yellow dress pulls a fish away from a jumping alligator, with the title THAT'S MY FISH! in the sky" width="900">
 
