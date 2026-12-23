@@ -9,11 +9,11 @@ identity:
     pt_BR: Aumentar resolução da imagem
 description:
   human:
-    en_US: Upscale a Google Flow image to 2K, or 4K on Google AI Ultra. Returns the file.
-    zh_Hans: 将 Google Flow 图片超分到 2K，Google AI Ultra 可到 4K。返回文件。
-    ja_JP: Google Flow の画像を 2K（Google AI Ultra は 4K）にアップスケールし、ファイルを返します。
-    pt_BR: Aumenta uma imagem do Google Flow para 2K, ou 4K no Google AI Ultra. Retorna o arquivo.
-  llm: Upscale a Google Flow image to 2k (every plan) or 4k (Google AI Ultra). Returns the JPEG file.
+    en_US: Upscale a Google Flow image to 2K, or to 4K or 8K on Google AI Ultra. Returns the file.
+    zh_Hans: 将 Google Flow 图片超分到 2K，Google AI Ultra 可到 4K 或 8K。返回文件。
+    ja_JP: Google Flow の画像を 2K（Google AI Ultra は 4K・8K も可）にアップスケールし、ファイルを返します。
+    pt_BR: Aumenta uma imagem do Google Flow para 2K, ou para 4K ou 8K no Google AI Ultra. Retorna o arquivo.
+  llm: Upscale a Google Flow image to 2k (every plan), 4k or 8k (Google AI Ultra). Returns the JPEG file.
 parameters:
 - name: image
   type: string
@@ -54,11 +54,11 @@ parameters:
     ja_JP: 解像度
     pt_BR: Resolução
   human_description:
-    en_US: 2K (default) or 4K.
-    zh_Hans: 2K（默认）或 4K。
-    ja_JP: 2K（既定）または 4K。
-    pt_BR: 2K (padrão) ou 4K.
-  llm_description: '2K (default) or 4K. One of: 2k, 4k.'
+    en_US: 2K (default), 4K or 8K.
+    zh_Hans: 2K（默认）、4K 或 8K。
+    ja_JP: 2K（既定）、4K、8K。
+    pt_BR: 2K (padrão), 4K ou 8K.
+  llm_description: '2K (default), 4K or 8K. One of: 2k, 4k, 8k.'
   form: llm
   options:
   - value: 2k
@@ -73,6 +73,12 @@ parameters:
       zh_Hans: 4K（Google AI Ultra）
       ja_JP: 4K（Google AI Ultra）
       pt_BR: 4K (Google AI Ultra)
+  - value: 8k
+    label:
+      en_US: 8K (Google AI Ultra)
+      zh_Hans: 8K（Google AI Ultra）
+      ja_JP: 8K（Google AI Ultra）
+      pt_BR: 8K (Google AI Ultra)
 extra:
   python:
     source: tools/upscale_image.py

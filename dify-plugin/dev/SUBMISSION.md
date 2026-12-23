@@ -4,7 +4,7 @@ Local notes, not shipped in the package (`dev/` is in `.difyignore`). Rules as c
 
 ## What the Marketplace requires
 
-- **One file per PR**: the `.difypkg` only, at `useapi/google_flow_useapi/google_flow_useapi-0.1.0.difypkg`.
+- **One file per PR**: the `.difypkg` only, at `useapi/google_flow_useapi/google_flow_useapi-0.1.1.difypkg`.
 - **Public source repository**: `https://github.com/useapi/google-flow-api` (folder `dify-plugin/`), in `manifest.yaml` `repo` and linked in `README.md`. Push the folder before the PR, because the README links to it.
 - **Manifest**: author, name, version, type `plugin`, icon in `_assets/`, privacy, repo, contact email, en_US label and description, runner. All present.
 - **PRIVACY.md** in the package, referenced by `privacy:`. Present.
@@ -33,14 +33,14 @@ The API's sync mode can hold a video request for up to 600 seconds, which is all
 1. Review and commit `dify-plugin/` in `useapi/google-flow-api`, add a "Use in Dify" section to the repo README, then push.
 2. Rebuild the package from the pushed tree (download `dify-plugin-linux-amd64` from https://github.com/langgenius/dify-plugin-daemon/releases):
    ```bash
-   dify plugin package ./dify-plugin -o google_flow_useapi-0.1.0.difypkg
+   dify plugin package ./dify-plugin -o google_flow_useapi-0.1.1.difypkg
    ```
-3. Attach it to a GitHub release (`gh release create dify-v0.1.0 google_flow_useapi-0.1.0.difypkg`), since the READMEs point to Releases for manual install.
+3. Attach it to a GitHub release (`gh release create dify-v0.1.1 google_flow_useapi-0.1.1.difypkg`), since the READMEs point to Releases for manual install.
 4. Install it on Dify Cloud (Plugins > Install plugin > Local package file) and run List Google accounts, Generate image and Generate video, then tick the testing checkbox in `pr-body.md` and replace the limitation line.
 5. Fill `TODO(owner): dated price comparison` in `pr-body.md`.
-6. Fork `langgenius/dify-plugins`, add the single file `useapi/google_flow_useapi/google_flow_useapi-0.1.0.difypkg`, push to the fork.
+6. Fork `langgenius/dify-plugins`, add the single file `useapi/google_flow_useapi/google_flow_useapi-0.1.1.difypkg`, push to the fork.
 7. Open the PR to `main`:
-   - Title: `Add Google Flow by useapi.net tool plugin (useapi/google_flow_useapi) 0.1.0`
+   - Title: `Update Google Flow by useapi.net tool plugin (useapi/google_flow_useapi) 0.1.1`
    - Body: `dev/pr-body.md`.
    - Risk: Medium.
 8. Wait for `pre-check-plugin`. Once merged, the plugin is listed automatically.

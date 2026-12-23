@@ -187,7 +187,7 @@ def test_request(name, params, method, path, query, body):
     if body is not None:
         for key, value in body.items():
             assert call.body.get(key) == value, (call.body, key)
-    assert call.headers["User-Agent"] == "dify-plugin-google-flow-useapi/0.1.0"
+    assert call.headers["User-Agent"] == "dify-plugin-google-flow-useapi/0.1.1"
     assert call.headers["Authorization"] == "Bearer user:12345-test"
 
 
@@ -455,7 +455,34 @@ def test_image_sync_answer_with_link_and_base64():
     assert session.calls[0].timeout == 300 and "async" not in session.calls[0].body
 
 
-def test_thinking_level_only_for_nano_banana_2():
+def image_body(params):
+    ctx, session, _ = make_ctx(ROUTES)
+    run(HANDLERS["generate_image"], ctx, {"prompt": "x", "return_file": False, **params})
+    return session.calls[-1].body
+
+
+def test_nano_banana_3_options():
+    options = {"thinking_level": "high", "resolution": "2k"}
+    body = image_body({"model": "nano-banana-3", **options, "reference_images": "\n".join([IMG] * 14)})
+    assert body["model"] == "nano-banana-3" and body["thinkingLevel"] == "high" and body["resolution"] == "2k"
+    assert body["reference_14"] == IMG
+    body = image_body({"model": "nano-banana-2", **options})
+    assert body["thinkingLevel"] == "high" and "resolution" not in body
+
+
+def test_replaced_image_model_runs_on_its_successor():
+    body = image_body({"model": "nano-banana-pro", "thinking_level": "low", "resolution": "2k"})
+    assert body["model"] == "nano-banana-3" and "thinkingLevel" not in body and "resolution" not in body
+
+
+def test_other_image_models_take_ten_references():
+    ctx, session, _ = make_ctx(ROUTES)
+    with pytest.raises(UseapiError, match="at most 10"):
+        run(HANDLERS["generate_image"], ctx, {"prompt": "x", "model": "nano-banana-2", "reference_images": "\n".join([IMG] * 11)})
+    assert not session.calls
+
+
+def test_thinking_level_not_for_nano_banana_2_lite():
     ctx, session, _ = make_ctx(ROUTES)
     run(HANDLERS["generate_image"], ctx, {"prompt": "x", "thinking_level": "low", "return_file": False})
     assert "thinkingLevel" not in session.calls[-1].body and session.calls[-1].body["model"] == "nano-banana-2-lite"

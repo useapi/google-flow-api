@@ -1,6 +1,6 @@
 # Google Flow by useapi.net
 
-**Author:** [useapi](https://useapi.net/?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) · **Version:** 0.1.0 · **Type:** tool · **Source:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contact:** support@useapi.net
+**Author:** [useapi](https://useapi.net/?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) · **Version:** 0.1.1 · **Type:** tool · **Source:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contact:** support@useapi.net
 
 Use Google Flow from Dify [workflows, chatflows](https://docs.dify.ai/en/cloud/use-dify/build/workflow-chatflow) and [agents](https://docs.dify.ai/en/cloud/use-dify/build/new-agent/overview). Make videos with sound with Veo 3.1 Lite and Omni 1.2 Flash, make images with Nano Banana, extend and edit videos, upscale them up to 4K, turn them into GIFs, join clips, and chat with the Google Flow agent, Google's own creative agent that plans, writes storyboards and generates for you. Images and videos come back as Dify files.
 
@@ -14,13 +14,13 @@ Videos spend the Google Flow credits of the Google account that makes them. Imag
 
 | Plan | Price a month | Google Flow credits | Video models | Extras | Veo 3.1 Lite videos (8 s, 720p) |
 |---|---|---|---|---|---|
-| Free | $0 | 50 a day | Veo 3.1 Lite (8 s), Omni 1.2 Flash (up to 10 s) | Nano Banana 2.1 at thinking level high only; image upscale to 2K | about 5 a day |
-| Google AI Plus | $4.99 | 200 a month | Veo 3.1 Lite (8 s), Omni 1.2 Flash (3 to 15 s) | Omni 1.2 Flash extend; video upscale to 720p and 1080p | about 20 a month |
+| Free | $0 | 50 a day | Veo 3.1 Lite (8 s), Omni 1.2 Flash (up to 10 s) | Nano Banana 3 at 1K, and the default thinking levels only; image upscale to 2K | about 5 a day |
+| Google AI Plus | $4.99 | 200 a month | Veo 3.1 Lite (8 s), Omni 1.2 Flash (3 to 15 s) | Omni 1.2 Flash extend; Nano Banana 3 at 2K; video upscale to 720p and 1080p | about 20 a month |
 | Google AI Pro | $19.99 | 1,000 a month | as Google AI Plus | as Google AI Plus | about 100 a month |
-| Google AI Ultra $99 | $99.99 | 10,000 a month | as Google AI Plus, plus 4 and 6 s Veo 3.1 Lite videos | 4K video and image upscale | about 2,000 a month |
-| Google AI Ultra $199 | $199.99 | 25,000 a month | as Google AI Ultra $99, plus Veo 3.1 Lite Lower Priority at 0 credits (the plan manager's account only) | 4K video and image upscale | about 5,000 a month |
+| Google AI Ultra $99 | $99.99 | 10,000 a month | as Google AI Plus, plus 4 and 6 s Veo 3.1 Lite videos | video upscale to 4K; image upscale to 4K and 8K | about 2,000 a month |
+| Google AI Ultra $199 | $199.99 | 25,000 a month | as Google AI Ultra $99, plus Veo 3.1 Lite Lower Priority at 0 credits (the plan manager's account only) | video upscale to 4K; image upscale to 4K and 8K | about 5,000 a month |
 
-Every plan makes images with Nano Banana 2 Lite, Nano Banana 2.1 and Nano Banana Pro. Prices are Google's US prices as of 2026-10-20, from the useapi.net API catalog (`https://api.useapi.net/v1/google-flow/models`, `plans`). Credits per plan come from Google's [plans page](https://gemini.google/subscriptions/) and [Google Flow credits page](https://support.google.com/flow/answer/16526234), as listed in the useapi.net [Google Flow docs](https://useapi.net/docs/api-google-flow-v1?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) in November 2026. The video counts divide those credits by the Veo 3.1 Lite price in the catalog (10 credits for 8 seconds, 5 on Google AI Ultra). The table shows the Google plan's cost only. The useapi.net subscription ($15/month) is separate.
+Every plan makes images with Nano Banana 3, Nano Banana 2.1 and Nano Banana 2 Lite. Prices are Google's US prices as of 2026-12-08, from the useapi.net API catalog (`https://api.useapi.net/v1/google-flow/models`, `plans`). Credits per plan come from Google's [plans page](https://gemini.google/subscriptions/) and [Google Flow credits page](https://support.google.com/flow/answer/16526234), as listed in the useapi.net [Google Flow docs](https://useapi.net/docs/api-google-flow-v1?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) in December 2026. The video counts divide those credits by the Veo 3.1 Lite price in the catalog (10 credits for 8 seconds, 5 on Google AI Ultra). The table shows the Google plan's cost only. The useapi.net subscription ($15/month) is separate.
 
 Why it matters: you use the credits already in your Google AI plan instead of paying Google per clip, and you can combine several accounts ([Several Google accounts](#several-google-accounts)).
 
@@ -92,10 +92,10 @@ Add each Google account the same way as the first one, with [Setup Google Flow](
 | Generate video | `veo-3.1-lite` (default), `omni-flash-1.2`, `veo-3.1-lite-low-priority` (Google AI Ultra $199 only) | landscape or portrait; 4, 6 or 8 s on Veo (4 and 6 on Google AI Ultra), 3 to 15 s on Omni 1.2 Flash (above 10 s on paid plans); 720p, or 360p on Omni 1.2 Flash; 1 to 4 videos; start and end image; up to 10 reference images and characters (3 on Veo); a voice; video edit with Omni 1.2 Flash |
 | Extend video | `omni-flash-1.2` (default, paid plans), `veo-3.1-lite`, `veo-3.1-lite-low-priority` | 3 to 10 seconds added (Omni 1.2 Flash); reference images, characters and a voice |
 | Upscale video | | 720p or 1080p (paid plans), 4K (Google AI Ultra); videos up to 15 s |
-| Generate image | `nano-banana-2-lite` (default), `nano-banana-2` (Nano Banana 2.1), `nano-banana-pro` | 16:9, 4:3, 1:1, 3:4, 9:16 or auto; 1 to 4 images; seed; thinking level for Nano Banana 2.1; up to 10 reference images and 7 characters |
-| Upscale image | | 2K, or 4K on Google AI Ultra |
+| Generate image | `nano-banana-2-lite` (default), `nano-banana-2` (Nano Banana 2.1), `nano-banana-3` | 16:9, 4:3, 1:1, 3:4, 9:16 or auto, and 9 more ratios from 8:1 to 1:8 on Nano Banana 3 and 2.1; 1 to 4 images; seed; thinking level for Nano Banana 3 and 2.1; 1K or 2K on Nano Banana 3; up to 14 reference images on Nano Banana 3, 10 on the others, and 7 characters |
+| Upscale image | | 2K, or 4K and 8K on Google AI Ultra |
 
-Image and video references take either a media id or a Dify file. A file is uploaded first (PNG, JPEG or WebP up to 20 MB, MP4 up to 100 MB). Veo 3.1 Fast, Veo 3.1 Quality and Omni 1.1 Flash are not offered: Google retires them on 2026-12-05.
+Image and video references take either a media id or a Dify file. A file is uploaded first (PNG, JPEG or WebP up to 20 MB, MP4 up to 100 MB).
 
 ### Outputs
 
@@ -196,7 +196,7 @@ The tool YAML and Python stubs are generated from `dev/specs.py`, the single sou
 python dev/gen_tools.py                 # writes tools/*.yaml, tools/*.py and the provider YAML
 python -m pytest                        # every tool against a mocked HTTP layer
 python dev/routing_check.py             # live 401 check of every read-only endpoint with a fake token
-dify plugin package . -o google_flow_useapi-0.1.0.difypkg
+dify plugin package . -o google_flow_useapi-0.1.1.difypkg
 ```
 
 `dev/` and `tests/` are left out of the package by `.difyignore`.

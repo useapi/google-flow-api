@@ -38,7 +38,8 @@ RUNNING = ("created", "started")  # job states before completed / failed
 # Active models only (catalog lifecycle.status == "active"). Retiring models are not offered.
 VIDEO_MODELS = ("veo-3.1-lite", "omni-flash-1.2", "veo-3.1-lite-low-priority")
 EXTEND_MODELS = ("omni-flash-1.2", "veo-3.1-lite", "veo-3.1-lite-low-priority")
-IMAGE_MODELS = ("nano-banana-2-lite", "nano-banana-2", "nano-banana-pro")
+IMAGE_MODELS = ("nano-banana-2-lite", "nano-banana-2", "nano-banana-3")
+REPLACED_MODELS = {"nano-banana-pro": "nano-banana-3"}  # Google retired it on 2026-12-22; saved workflows keep working
 DEFAULT_VIDEO_MODEL = "veo-3.1-lite"
 DEFAULT_EXTEND_MODEL = "omni-flash-1.2"
 DEFAULT_IMAGE_MODEL = "nano-banana-2-lite"
@@ -472,6 +473,7 @@ def submit_async(ctx: Ctx, path: str, body: dict[str, Any], p: dict[str, Any]) -
 
 def _model(p: dict[str, Any], allowed: tuple[str, ...], default: str) -> str:
     model = P.text(p, "model") or default
+    model = REPLACED_MODELS.get(model, model)
     if model not in allowed:
         raise UseapiError(f"Model '{model}' is not offered by this plugin. Use one of: {', '.join(allowed)}.")
     return model
@@ -636,14 +638,18 @@ def generate_image(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
     P.put(body, "aspectRatio", P.text(p, "aspect_ratio"))
     body["count"] = P.number(p, "count", 1, 1, 4)
     P.put(body, "seed", P.number(p, "seed", None, 0, 2**31 - 1))
-    if model == "nano-banana-2":
+    replaced = P.text(p, "model") in REPLACED_MODELS  # runs with the defaults, as the API does
+    if model in ("nano-banana-3", "nano-banana-2") and not replaced:
         P.put(body, "thinkingLevel", P.text(p, "thinking_level"))
+    if model == "nano-banana-3" and not replaced:
+        P.put(body, "resolution", P.text(p, "resolution"))
+    max_refs = 14 if model == "nano-banana-3" else 10
     refs = Refs(ctx, p)
     body.update(
         gather(
             refs,
             p,
-            [("reference_", "reference_images", "reference_image_files", 10), ("character_", "characters", None, 7)],
+            [("reference_", "reference_images", "reference_image_files", max_refs), ("character_", "characters", None, 7)],
         )
     )
     P.put(body, "email", refs.email)

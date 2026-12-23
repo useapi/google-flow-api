@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-23)
+
+- Generate image: Nano Banana 3, with up to 14 reference images, a thinking level and a resolution of 1K or 2K (2K on a paid plan). It replaces Nano Banana Pro, which Google retired on 2026-12-22: a workflow that still sends `nano-banana-pro` runs on Nano Banana 3.
+- Generate image: nine more aspect ratios, from 8:1 to 1:8, with Nano Banana 3 and Nano Banana 2.1.
+- Upscale image: 8K on Google AI Ultra.
+
 ## 0.1.0 (2026-11-24)
 
 First release.

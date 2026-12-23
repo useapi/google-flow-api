@@ -9,10 +9,10 @@ identity:
     pt_BR: Gerar imagem
 description:
   human:
-    en_US: Make images with Nano Banana 2 Lite, Nano Banana 2.1 or Nano Banana Pro, from text and up to 10 reference images or characters. Images use no Google Flow credits.
-    zh_Hans: 使用 Nano Banana 2 Lite、Nano Banana 2.1 或 Nano Banana Pro 生成图片，可基于文本和最多 10 张参考图片或角色。图片不消耗 Google Flow 积分。
-    ja_JP: Nano Banana 2 Lite・Nano Banana 2.1・Nano Banana Pro で画像を作成。テキストと最大 10 枚の参照画像やキャラクターから。画像は Google Flow クレジットを消費しません。
-    pt_BR: Gera imagens com Nano Banana 2 Lite, Nano Banana 2.1 ou Nano Banana Pro, a partir de texto e até 10 imagens de referência ou personagens. Imagens não gastam créditos do Google Flow.
+    en_US: Make images with Nano Banana 3, Nano Banana 2.1 or Nano Banana 2 Lite, from text, reference images and characters. Images use no Google Flow credits.
+    zh_Hans: 使用 Nano Banana 3、Nano Banana 2.1 或 Nano Banana 2 Lite 生成图片，可基于文本、参考图片和角色。图片不消耗 Google Flow 积分。
+    ja_JP: Nano Banana 3・Nano Banana 2.1・Nano Banana 2 Lite で画像を作成。テキスト、参照画像、キャラクターから。画像は Google Flow クレジットを消費しません。
+    pt_BR: Gera imagens com Nano Banana 3, Nano Banana 2.1 ou Nano Banana 2 Lite, a partir de texto, imagens de referência e personagens. Imagens não gastam créditos do Google Flow.
   llm: Generate Google Flow images (no Google Flow credits used). Returns the images as files, their media ids (usable as start or reference images for videos) and links.
 parameters:
 - name: prompt
@@ -39,11 +39,11 @@ parameters:
     ja_JP: モデル
     pt_BR: Modelo
   human_description:
-    en_US: Nano Banana 2 Lite (default), Nano Banana 2.1 or Nano Banana Pro.
-    zh_Hans: Nano Banana 2 Lite（默认）、Nano Banana 2.1 或 Nano Banana Pro。
-    ja_JP: Nano Banana 2 Lite（既定）、Nano Banana 2.1、Nano Banana Pro。
-    pt_BR: Nano Banana 2 Lite (padrão), Nano Banana 2.1 ou Nano Banana Pro.
-  llm_description: 'Image model: nano-banana-2-lite (default), nano-banana-2 (Nano Banana 2.1) or nano-banana-pro. All on every plan.'
+    en_US: Nano Banana 2 Lite (default), Nano Banana 2.1 or Nano Banana 3. Nano Banana 3 takes up to 14 reference images, the others up to 10.
+    zh_Hans: Nano Banana 2 Lite（默认）、Nano Banana 2.1 或 Nano Banana 3。Nano Banana 3 最多接受 14 张参考图片，其他模型最多 10 张。
+    ja_JP: Nano Banana 2 Lite（既定）、Nano Banana 2.1、Nano Banana 3。参照画像は Nano Banana 3 が最大 14 枚、ほかは最大 10 枚です。
+    pt_BR: Nano Banana 2 Lite (padrão), Nano Banana 2.1 ou Nano Banana 3. O Nano Banana 3 aceita até 14 imagens de referência, os outros até 10.
+  llm_description: 'Image model: nano-banana-2-lite (default), nano-banana-2 (Nano Banana 2.1) or nano-banana-3 (newest, up to 14 reference images instead of 10). All on every plan.'
   form: llm
   default: nano-banana-2-lite
   options:
@@ -59,12 +59,12 @@ parameters:
       zh_Hans: Nano Banana 2.1
       ja_JP: Nano Banana 2.1
       pt_BR: Nano Banana 2.1
-  - value: nano-banana-pro
+  - value: nano-banana-3
     label:
-      en_US: Nano Banana Pro
-      zh_Hans: Nano Banana Pro
-      ja_JP: Nano Banana Pro
-      pt_BR: Nano Banana Pro
+      en_US: Nano Banana 3
+      zh_Hans: Nano Banana 3
+      ja_JP: Nano Banana 3
+      pt_BR: Nano Banana 3
 - name: aspect_ratio
   type: select
   required: false
@@ -74,11 +74,11 @@ parameters:
     ja_JP: アスペクト比
     pt_BR: Proporção
   human_description:
-    en_US: Default 16:9. Auto takes the shape of the first reference.
-    zh_Hans: 默认 16:9。自动按第一张参考图的形状。
-    ja_JP: 既定 16:9。自動は最初の参照画像の形に合わせます。
-    pt_BR: Padrão 16:9. Automático usa o formato da primeira referência.
-  llm_description: 'Default 16:9. Auto takes the shape of the first reference. One of: 16:9, 4:3, 1:1, 3:4, 9:16, auto.'
+    en_US: Default 16:9. Auto takes the shape of the first reference. Nano Banana 2 Lite takes 16:9, 4:3, 1:1, 3:4, 9:16 and auto only.
+    zh_Hans: 默认 16:9。自动按第一张参考图的形状。Nano Banana 2 Lite 仅支持 16:9、4:3、1:1、3:4、9:16 和自动。
+    ja_JP: 既定 16:9。自動は最初の参照画像の形に合わせます。Nano Banana 2 Lite は 16:9・4:3・1:1・3:4・9:16・自動のみです。
+    pt_BR: Padrão 16:9. Automático usa o formato da primeira referência. O Nano Banana 2 Lite aceita só 16:9, 4:3, 1:1, 3:4, 9:16 e automático.
+  llm_description: 'Default 16:9. Auto takes the shape of the first reference. Nano Banana 2 Lite takes 16:9, 4:3, 1:1, 3:4, 9:16 and auto only. One of: 16:9, 4:3, 1:1, 3:4, 9:16, 21:9, 3:2, 5:4, 4:5, 2:3, 4:1, 1:4, 8:1, 1:8, auto.'
   form: llm
   options:
   - value: '16:9'
@@ -111,6 +111,60 @@ parameters:
       zh_Hans: '9:16'
       ja_JP: '9:16'
       pt_BR: '9:16'
+  - value: '21:9'
+    label:
+      en_US: '21:9'
+      zh_Hans: '21:9'
+      ja_JP: '21:9'
+      pt_BR: '21:9'
+  - value: '3:2'
+    label:
+      en_US: '3:2'
+      zh_Hans: '3:2'
+      ja_JP: '3:2'
+      pt_BR: '3:2'
+  - value: '5:4'
+    label:
+      en_US: '5:4'
+      zh_Hans: '5:4'
+      ja_JP: '5:4'
+      pt_BR: '5:4'
+  - value: '4:5'
+    label:
+      en_US: '4:5'
+      zh_Hans: '4:5'
+      ja_JP: '4:5'
+      pt_BR: '4:5'
+  - value: '2:3'
+    label:
+      en_US: '2:3'
+      zh_Hans: '2:3'
+      ja_JP: '2:3'
+      pt_BR: '2:3'
+  - value: '4:1'
+    label:
+      en_US: '4:1'
+      zh_Hans: '4:1'
+      ja_JP: '4:1'
+      pt_BR: '4:1'
+  - value: '1:4'
+    label:
+      en_US: '1:4'
+      zh_Hans: '1:4'
+      ja_JP: '1:4'
+      pt_BR: '1:4'
+  - value: '8:1'
+    label:
+      en_US: '8:1'
+      zh_Hans: '8:1'
+      ja_JP: '8:1'
+      pt_BR: '8:1'
+  - value: '1:8'
+    label:
+      en_US: '1:8'
+      zh_Hans: '1:8'
+      ja_JP: '1:8'
+      pt_BR: '1:8'
   - value: auto
     label:
       en_US: Auto (from the first reference)
@@ -160,11 +214,11 @@ parameters:
     ja_JP: 思考レベル
     pt_BR: Nível de raciocínio
   human_description:
-    en_US: Nano Banana 2.1 only. High (default); low and medium on paid plans.
-    zh_Hans: 仅 Nano Banana 2.1。高（默认）；低和中需付费方案。
-    ja_JP: Nano Banana 2.1 のみ。高（既定）。低・中は有料プラン。
-    pt_BR: Só Nano Banana 2.1. Alto (padrão); baixo e médio em planos pagos.
-  llm_description: 'Only with nano-banana-2: how long it reasons before it draws. high (default); low and medium need a paid Google AI plan.'
+    en_US: Nano Banana 3 (default medium) and Nano Banana 2.1 (default high). Any other level needs a paid plan.
+    zh_Hans: 适用于 Nano Banana 3（默认中）和 Nano Banana 2.1（默认高）。其他强度需付费方案。
+    ja_JP: Nano Banana 3（既定は中）と Nano Banana 2.1（既定は高）で使えます。既定以外は有料プランが必要です。
+    pt_BR: Nano Banana 3 (padrão médio) e Nano Banana 2.1 (padrão alto). Qualquer outro nível exige um plano pago.
+  llm_description: 'Only with nano-banana-3 (default medium) and nano-banana-2 (default high): how long it reasons before it draws. Any other level needs a paid Google AI plan.'
   form: llm
   options:
   - value: high
@@ -175,16 +229,44 @@ parameters:
       pt_BR: Alto
   - value: medium
     label:
-      en_US: Medium (paid plans)
-      zh_Hans: 中（付费方案）
-      ja_JP: 中（有料プラン）
-      pt_BR: Médio (planos pagos)
+      en_US: Medium
+      zh_Hans: 中
+      ja_JP: 中
+      pt_BR: Médio
   - value: low
     label:
-      en_US: Low (paid plans)
-      zh_Hans: 低（付费方案）
-      ja_JP: 低（有料プラン）
-      pt_BR: Baixo (planos pagos)
+      en_US: Low
+      zh_Hans: 低
+      ja_JP: 低
+      pt_BR: Baixo
+- name: resolution
+  type: select
+  required: false
+  label:
+    en_US: Resolution
+    zh_Hans: 分辨率
+    ja_JP: 解像度
+    pt_BR: Resolução
+  human_description:
+    en_US: Nano Banana 3 only. 1K (default), or 2K on a paid plan.
+    zh_Hans: 仅 Nano Banana 3。1K（默认），付费方案可选 2K。
+    ja_JP: Nano Banana 3 のみ。1K（既定）、有料プランでは 2K も選べます。
+    pt_BR: Só Nano Banana 3. 1K (padrão) ou 2K em um plano pago.
+  llm_description: 'Only with nano-banana-3: 1k (default) or 2k (needs a paid Google AI plan).'
+  form: llm
+  options:
+  - value: 1k
+    label:
+      en_US: 1K
+      zh_Hans: 1K
+      ja_JP: 1K
+      pt_BR: 1K
+  - value: 2k
+    label:
+      en_US: 2K (paid plans)
+      zh_Hans: 2K（付费方案）
+      ja_JP: 2K（有料プラン）
+      pt_BR: 2K (planos pagos)
 - name: reference_images
   type: string
   required: false
@@ -194,11 +276,11 @@ parameters:
     ja_JP: 参照画像 ID
     pt_BR: IDs de imagens de referência
   human_description:
-    en_US: Optional media ids of reference images, one per line (up to 10).
-    zh_Hans: 可选。参考图片的媒体 ID，每行一个（最多 10 个）。
-    ja_JP: 任意。参照画像のメディア ID を 1 行に 1 つ（最大 10 件）。
-    pt_BR: IDs de mídia opcionais de imagens de referência, um por linha (até 10).
-  llm_description: Optional media ids of reference images, separated by new lines or commas (up to 10). Not together with start or end images.
+    en_US: Optional media ids of reference images, one per line (up to 14).
+    zh_Hans: 可选。参考图片的媒体 ID，每行一个（最多 14 个）。
+    ja_JP: 任意。参照画像のメディア ID を 1 行に 1 つ（最大 14 件）。
+    pt_BR: IDs de mídia opcionais de imagens de referência, um por linha (até 14).
+  llm_description: Optional media ids of reference images, separated by new lines or commas (up to 14). Not together with start or end images.
   form: llm
 - name: reference_image_files
   type: files
@@ -209,11 +291,11 @@ parameters:
     ja_JP: 参照画像ファイル
     pt_BR: Arquivos de imagens de referência
   human_description:
-    en_US: Optional. Or upload reference images here (with the ids, up to 10 in all).
-    zh_Hans: 可选。也可以在这里上传参考图片（与 ID 合计最多 10 张）。
-    ja_JP: 任意。参照画像をここでアップロードすることもできます（ID と合わせて最大 10 枚）。
-    pt_BR: Opcional. Ou envie imagens de referência aqui (com os IDs, até 10 no total).
-  llm_description: Optional image files used as reference images after the ids (up to 10 in all).
+    en_US: Optional. Or upload reference images here (with the ids, up to 14 in all).
+    zh_Hans: 可选。也可以在这里上传参考图片（与 ID 合计最多 14 张）。
+    ja_JP: 任意。参照画像をここでアップロードすることもできます（ID と合わせて最大 14 枚）。
+    pt_BR: Opcional. Ou envie imagens de referência aqui (com os IDs, até 14 no total).
+  llm_description: Optional image files used as reference images after the ids (up to 14 in all).
   form: llm
 - name: characters
   type: string

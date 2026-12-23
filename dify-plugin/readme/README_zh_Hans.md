@@ -1,6 +1,6 @@
 # Google Flow，由 useapi.net 提供
 
-**作者：** useapi · **版本：** 0.1.0 · **类型：** 工具 · **源代码：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
+**作者：** useapi · **版本：** 0.1.1 · **类型：** 工具 · **源代码：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
 
 在 Dify 的工作流、Chatflow 和 Agent 中使用 Google Flow。用 Veo 3.1 Lite 和 Omni 1.2 Flash 生成带声音的视频，用 Nano Banana 生成图片，延长和编辑视频，超分到最高 4K，转成 GIF，拼接片段，还可以与 Google Flow 智能体对话：这是 Google 自己的创作智能体，会为你规划、编写分镜并生成内容。图片和视频以 Dify 文件形式返回。
 
@@ -14,13 +14,13 @@
 
 | 方案 | 月费 | Google Flow 积分 | 视频模型 | 其他 | Veo 3.1 Lite 视频（8 秒，720p） |
 |---|---|---|---|---|---|
-| 免费 | $0 | 每天 50 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（最长 10 秒） | Nano Banana 2.1 仅“高”思考强度；图片超分到 2K | 每天约 5 个 |
+| 免费 | $0 | 每天 50 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（最长 10 秒） | Nano Banana 3 仅 1K，思考强度仅限默认值；图片超分到 2K | 每天约 5 个 |
 | Google AI Plus | $4.99 | 每月 200 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（3 到 15 秒） | Omni 1.2 Flash 延长；视频超分到 720p 和 1080p | 每月约 20 个 |
 | Google AI Pro | $19.99 | 每月 1,000 | 同 Google AI Plus | 同 Google AI Plus | 每月约 100 个 |
-| Google AI Ultra $99 | $99.99 | 每月 10,000 | 同 Google AI Plus，另有 4 秒和 6 秒 Veo 3.1 Lite 视频 | 视频和图片超分到 4K | 每月约 2,000 个 |
-| Google AI Ultra $199 | $199.99 | 每月 25,000 | 同 Google AI Ultra $99，另有 0 积分的 Veo 3.1 Lite 低优先级（仅方案管理者的账号） | 视频和图片超分到 4K | 每月约 5,000 个 |
+| Google AI Ultra $99 | $99.99 | 每月 10,000 | 同 Google AI Plus，另有 4 秒和 6 秒 Veo 3.1 Lite 视频 | 视频超分到 4K，图片超分到 4K 和 8K | 每月约 2,000 个 |
+| Google AI Ultra $199 | $199.99 | 每月 25,000 | 同 Google AI Ultra $99，另有 0 积分的 Veo 3.1 Lite 低优先级（仅方案管理者的账号） | 视频超分到 4K，图片超分到 4K 和 8K | 每月约 5,000 个 |
 
-所有方案都能用 Nano Banana 2 Lite、Nano Banana 2.1 和 Nano Banana Pro 生成图片。价格为 Google 截至 2026-10-20 的美国价格，来自 useapi.net API 目录（`https://api.useapi.net/v1/google-flow/models` 的 `plans`）。各方案积分来自 Google 的[方案页面](https://gemini.google/subscriptions/)和 [Google Flow 积分页面](https://support.google.com/flow/answer/16526234)，见 2026 年 11 月的 useapi.net [Google Flow 文档](https://useapi.net/docs/api-google-flow-v1)。视频数量按目录中 Veo 3.1 Lite 的价格计算（8 秒 10 积分，Google AI Ultra 为 5 积分）。表中只列 Google 方案的费用，useapi.net 订阅（每月 15 美元）另计。
+所有方案都能用 Nano Banana 3、Nano Banana 2.1 和 Nano Banana 2 Lite 生成图片。价格为 Google 截至 2026-12-08 的美国价格，来自 useapi.net API 目录（`https://api.useapi.net/v1/google-flow/models` 的 `plans`）。各方案积分来自 Google 的[方案页面](https://gemini.google/subscriptions/)和 [Google Flow 积分页面](https://support.google.com/flow/answer/16526234)，见 2026 年 12 月的 useapi.net [Google Flow 文档](https://useapi.net/docs/api-google-flow-v1)。视频数量按目录中 Veo 3.1 Lite 的价格计算（8 秒 10 积分，Google AI Ultra 为 5 积分）。表中只列 Google 方案的费用，useapi.net 订阅（每月 15 美元）另计。
 
 意义：你使用 Google AI 方案中已有的积分，而不是按片段向 Google 付费，并且可以合并多个账号（见[多个 Google 账号](#多个-google-账号)）。
 
@@ -81,7 +81,7 @@
 | `agent_answer_approval` | 答复智能体的批准请求 | `POST /agent/chats/{chatId}/approval` |
 | `agent_list_chats` | 列出 Google Flow 智能体对话 | `GET /agent/chats` |
 
-图片和视频引用可以填媒体 ID，也可以直接附加 Dify 文件（PNG、JPEG、WebP 最大 20 MB，MP4 最大 100 MB）。Veo 3.1 Fast、Veo 3.1 Quality 和 Omni 1.1 Flash 不提供：Google 将于 2026-12-05 停用它们。生成工具返回文本、JSON、变量（`jobid`、`status`、`media_ids`、`file_urls`）和文件；智能体工具返回 `chat_id`、`status`、`reply`。Google 文件链接约 6 小时后过期，“获取媒体”可获取新链接。
+图片和视频引用可以填媒体 ID，也可以直接附加 Dify 文件（PNG、JPEG、WebP 最大 20 MB，MP4 最大 100 MB）。生成工具返回文本、JSON、变量（`jobid`、`status`、`media_ids`、`file_urls`）和文件；智能体工具返回 `chat_id`、`status`、`reply`。Google 文件链接约 6 小时后过期，“获取媒体”可获取新链接。
 
 ## 使用示例
 

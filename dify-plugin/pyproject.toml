@@ -1,6 +1,6 @@
 [project]
 name = "google-flow-useapi-dify-plugin"
-version = "0.1.0"
+version = "0.1.1"
 description = "Google Flow tools for Dify, by useapi.net"
 requires-python = ">=3.12"
 dependencies = ["dify_plugin==0.10.2", "requests==2.34.2"]

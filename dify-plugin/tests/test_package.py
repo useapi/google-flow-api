@@ -30,7 +30,7 @@ def test_provider_loads_in_sdk():
 def test_manifest_fields():
     manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text())
     assert manifest["author"] == "useapi" and manifest["name"] == "google_flow_useapi"
-    assert manifest["version"] == "0.1.0"
+    assert manifest["version"] == "0.1.1"
     assert manifest["network"]["domains"] == ["api.useapi.net", "flow-content.google"]
     assert set(manifest["label"]) == LANGS and set(manifest["description"]) == LANGS
     for text in manifest["description"].values():
@@ -226,7 +226,7 @@ def test_only_active_models_offered():
         "veo-3.1-lite-low-priority",
         "nano-banana-2-lite",
         "nano-banana-2",
-        "nano-banana-pro",
+        "nano-banana-3",
     }
 
 

@@ -124,8 +124,8 @@ def main() -> None:
         if old.stem not in names:
             old.unlink()
     for spec in TOOLS:
-        (tools_dir / f"{spec['name']}.yaml").write_text(HEADER + dump(tool_yaml(spec)), encoding="utf-8")
-        (tools_dir / f"{spec['name']}.py").write_text(tool_py(spec), encoding="utf-8")
+        (tools_dir / f"{spec['name']}.yaml").write_text(HEADER + dump(tool_yaml(spec)), encoding="utf-8", newline="\n")
+        (tools_dir / f"{spec['name']}.py").write_text(tool_py(spec), encoding="utf-8", newline="\n")
     provider = {
         "identity": {
             "author": AUTHOR,
@@ -139,7 +139,7 @@ def main() -> None:
         "tools": [f"tools/{n}.yaml" for n in names],
         "extra": {"python": {"source": "provider/google_flow_useapi.py"}},
     }
-    (ROOT / "provider" / f"{PROVIDER}.yaml").write_text(HEADER + dump(provider), encoding="utf-8")
+    (ROOT / "provider" / f"{PROVIDER}.yaml").write_text(HEADER + dump(provider), encoding="utf-8", newline="\n")
     print(f"wrote {len(names)} tools")
 
 

@@ -457,14 +457,12 @@ UPSCALE_VIDEO = [
 IMAGE_MODEL_OPTIONS = [
     opt("nano-banana-2-lite", L("Nano Banana 2 Lite", "Nano Banana 2 Lite", "Nano Banana 2 Lite", "Nano Banana 2 Lite")),
     opt("nano-banana-2", L("Nano Banana 2.1", "Nano Banana 2.1", "Nano Banana 2.1", "Nano Banana 2.1")),
-    opt("nano-banana-pro", L("Nano Banana Pro", "Nano Banana Pro", "Nano Banana Pro", "Nano Banana Pro")),
+    opt("nano-banana-3", L("Nano Banana 3", "Nano Banana 3", "Nano Banana 3", "Nano Banana 3")),
 ]
 ASPECT_IMAGE = [
-    opt("16:9", L("16:9", "16:9", "16:9", "16:9")),
-    opt("4:3", L("4:3", "4:3", "4:3", "4:3")),
-    opt("1:1", L("1:1", "1:1", "1:1", "1:1")),
-    opt("3:4", L("3:4", "3:4", "3:4", "3:4")),
-    opt("9:16", L("9:16", "9:16", "9:16", "9:16")),
+    *(opt(r, L(r, r, r, r)) for r in ("16:9", "4:3", "1:1", "3:4", "9:16")),
+    # Nano Banana 3 and Nano Banana 2.1 only
+    *(opt(r, L(r, r, r, r)) for r in ("21:9", "3:2", "5:4", "4:5", "2:3", "4:1", "1:4", "8:1", "1:8")),
     opt(
         "auto",
         L(
@@ -477,12 +475,17 @@ ASPECT_IMAGE = [
 ]
 THINKING = [
     opt("high", L("High", "高", "高", "Alto")),
-    opt("medium", L("Medium (paid plans)", "中（付费方案）", "中（有料プラン）", "Médio (planos pagos)")),
-    opt("low", L("Low (paid plans)", "低（付费方案）", "低（有料プラン）", "Baixo (planos pagos)")),
+    opt("medium", L("Medium", "中", "中", "Médio")),
+    opt("low", L("Low", "低", "低", "Baixo")),
+]
+RESOLUTION_IMAGE = [
+    opt("1k", L("1K", "1K", "1K", "1K")),
+    opt("2k", L("2K (paid plans)", "2K（付费方案）", "2K（有料プラン）", "2K (planos pagos)")),
 ]
 UPSCALE_IMAGE = [
     opt("2k", L("2K", "2K", "2K", "2K")),
     opt("4k", L("4K (Google AI Ultra)", "4K（Google AI Ultra）", "4K（Google AI Ultra）", "4K (Google AI Ultra)")),
+    opt("8k", L("8K (Google AI Ultra)", "8K（Google AI Ultra）", "8K（Google AI Ultra）", "8K (Google AI Ultra)")),
 ]
 DECISIONS = [
     opt("approve", L("Approve", "批准", "承認", "Aprovar")),
@@ -829,10 +832,10 @@ tool(
     "generate_image",
     L("Generate image", "生成图片", "画像を生成", "Gerar imagem"),
     L(
-        "Make images with Nano Banana 2 Lite, Nano Banana 2.1 or Nano Banana Pro, from text and up to 10 reference images or characters. Images use no Google Flow credits.",
-        "使用 Nano Banana 2 Lite、Nano Banana 2.1 或 Nano Banana Pro 生成图片，可基于文本和最多 10 张参考图片或角色。图片不消耗 Google Flow 积分。",
-        "Nano Banana 2 Lite・Nano Banana 2.1・Nano Banana Pro で画像を作成。テキストと最大 10 枚の参照画像やキャラクターから。画像は Google Flow クレジットを消費しません。",
-        "Gera imagens com Nano Banana 2 Lite, Nano Banana 2.1 ou Nano Banana Pro, a partir de texto e até 10 imagens de referência ou personagens. Imagens não gastam créditos do Google Flow.",
+        "Make images with Nano Banana 3, Nano Banana 2.1 or Nano Banana 2 Lite, from text, reference images and characters. Images use no Google Flow credits.",
+        "使用 Nano Banana 3、Nano Banana 2.1 或 Nano Banana 2 Lite 生成图片，可基于文本、参考图片和角色。图片不消耗 Google Flow 积分。",
+        "Nano Banana 3・Nano Banana 2.1・Nano Banana 2 Lite で画像を作成。テキスト、参照画像、キャラクターから。画像は Google Flow クレジットを消費しません。",
+        "Gera imagens com Nano Banana 3, Nano Banana 2.1 ou Nano Banana 2 Lite, a partir de texto, imagens de referência e personagens. Imagens não gastam créditos do Google Flow.",
     ),
     "Generate Google Flow images (no Google Flow credits used). Returns the images as files, their media ids (usable as start or reference images for videos) and links.",
     [
@@ -853,23 +856,23 @@ tool(
             "model",
             L("Model", "模型", "モデル", "Modelo"),
             L(
-                "Nano Banana 2 Lite (default), Nano Banana 2.1 or Nano Banana Pro.",
-                "Nano Banana 2 Lite（默认）、Nano Banana 2.1 或 Nano Banana Pro。",
-                "Nano Banana 2 Lite（既定）、Nano Banana 2.1、Nano Banana Pro。",
-                "Nano Banana 2 Lite (padrão), Nano Banana 2.1 ou Nano Banana Pro.",
+                "Nano Banana 2 Lite (default), Nano Banana 2.1 or Nano Banana 3. Nano Banana 3 takes up to 14 reference images, the others up to 10.",
+                "Nano Banana 2 Lite（默认）、Nano Banana 2.1 或 Nano Banana 3。Nano Banana 3 最多接受 14 张参考图片，其他模型最多 10 张。",
+                "Nano Banana 2 Lite（既定）、Nano Banana 2.1、Nano Banana 3。参照画像は Nano Banana 3 が最大 14 枚、ほかは最大 10 枚です。",
+                "Nano Banana 2 Lite (padrão), Nano Banana 2.1 ou Nano Banana 3. O Nano Banana 3 aceita até 14 imagens de referência, os outros até 10.",
             ),
             IMAGE_MODEL_OPTIONS,
-            "Image model: nano-banana-2-lite (default), nano-banana-2 (Nano Banana 2.1) or nano-banana-pro. All on every plan.",
+            "Image model: nano-banana-2-lite (default), nano-banana-2 (Nano Banana 2.1) or nano-banana-3 (newest, up to 14 reference images instead of 10). All on every plan.",
             default="nano-banana-2-lite",
         ),
         select(
             "aspect_ratio",
             L("Aspect ratio", "画面比例", "アスペクト比", "Proporção"),
             L(
-                "Default 16:9. Auto takes the shape of the first reference.",
-                "默认 16:9。自动按第一张参考图的形状。",
-                "既定 16:9。自動は最初の参照画像の形に合わせます。",
-                "Padrão 16:9. Automático usa o formato da primeira referência.",
+                "Default 16:9. Auto takes the shape of the first reference. Nano Banana 2 Lite takes 16:9, 4:3, 1:1, 3:4, 9:16 and auto only.",
+                "默认 16:9。自动按第一张参考图的形状。Nano Banana 2 Lite 仅支持 16:9、4:3、1:1、3:4、9:16 和自动。",
+                "既定 16:9。自動は最初の参照画像の形に合わせます。Nano Banana 2 Lite は 16:9・4:3・1:1・3:4・9:16・自動のみです。",
+                "Padrão 16:9. Automático usa o formato da primeira referência. O Nano Banana 2 Lite aceita só 16:9, 4:3, 1:1, 3:4, 9:16 e automático.",
             ),
             ASPECT_IMAGE,
         ),
@@ -891,16 +894,28 @@ tool(
             "thinking_level",
             L("Thinking level", "思考强度", "思考レベル", "Nível de raciocínio"),
             L(
-                "Nano Banana 2.1 only. High (default); low and medium on paid plans.",
-                "仅 Nano Banana 2.1。高（默认）；低和中需付费方案。",
-                "Nano Banana 2.1 のみ。高（既定）。低・中は有料プラン。",
-                "Só Nano Banana 2.1. Alto (padrão); baixo e médio em planos pagos.",
+                "Nano Banana 3 (default medium) and Nano Banana 2.1 (default high). Any other level needs a paid plan.",
+                "适用于 Nano Banana 3（默认中）和 Nano Banana 2.1（默认高）。其他强度需付费方案。",
+                "Nano Banana 3（既定は中）と Nano Banana 2.1（既定は高）で使えます。既定以外は有料プランが必要です。",
+                "Nano Banana 3 (padrão médio) e Nano Banana 2.1 (padrão alto). Qualquer outro nível exige um plano pago.",
             ),
             THINKING,
-            "Only with nano-banana-2: how long it reasons before it draws. high (default); low and medium need a paid Google AI plan.",
+            "Only with nano-banana-3 (default medium) and nano-banana-2 (default high): how long it reasons before it draws. Any other level needs a paid Google AI plan.",
         ),
-        REFERENCE_IMAGES(10),
-        REFERENCE_IMAGE_FILES(10),
+        select(
+            "resolution",
+            L("Resolution", "分辨率", "解像度", "Resolução"),
+            L(
+                "Nano Banana 3 only. 1K (default), or 2K on a paid plan.",
+                "仅 Nano Banana 3。1K（默认），付费方案可选 2K。",
+                "Nano Banana 3 のみ。1K（既定）、有料プランでは 2K も選べます。",
+                "Só Nano Banana 3. 1K (padrão) ou 2K em um plano pago.",
+            ),
+            RESOLUTION_IMAGE,
+            "Only with nano-banana-3: 1k (default) or 2k (needs a paid Google AI plan).",
+        ),
+        REFERENCE_IMAGES(14),
+        REFERENCE_IMAGE_FILES(14),
         CHARACTERS(7),
         EMAIL(),
         RETURN_FILE(),
@@ -913,18 +928,18 @@ tool(
     "upscale_image",
     L("Upscale image", "图片超分", "画像をアップスケール", "Aumentar resolução da imagem"),
     L(
-        "Upscale a Google Flow image to 2K, or 4K on Google AI Ultra. Returns the file.",
-        "将 Google Flow 图片超分到 2K，Google AI Ultra 可到 4K。返回文件。",
-        "Google Flow の画像を 2K（Google AI Ultra は 4K）にアップスケールし、ファイルを返します。",
-        "Aumenta uma imagem do Google Flow para 2K, ou 4K no Google AI Ultra. Retorna o arquivo.",
+        "Upscale a Google Flow image to 2K, or to 4K or 8K on Google AI Ultra. Returns the file.",
+        "将 Google Flow 图片超分到 2K，Google AI Ultra 可到 4K 或 8K。返回文件。",
+        "Google Flow の画像を 2K（Google AI Ultra は 4K・8K も可）にアップスケールし、ファイルを返します。",
+        "Aumenta uma imagem do Google Flow para 2K, ou para 4K ou 8K no Google AI Ultra. Retorna o arquivo.",
     ),
-    "Upscale a Google Flow image to 2k (every plan) or 4k (Google AI Ultra). Returns the JPEG file.",
+    "Upscale a Google Flow image to 2k (every plan), 4k or 8k (Google AI Ultra). Returns the JPEG file.",
     [
         *IMAGE_ID,
         select(
             "resolution",
             L("Resolution", "分辨率", "解像度", "Resolução"),
-            L("2K (default) or 4K.", "2K（默认）或 4K。", "2K（既定）または 4K。", "2K (padrão) ou 4K."),
+            L("2K (default), 4K or 8K.", "2K（默认）、4K 或 8K。", "2K（既定）、4K、8K。", "2K (padrão), 4K ou 8K."),
             UPSCALE_IMAGE,
         ),
     ],

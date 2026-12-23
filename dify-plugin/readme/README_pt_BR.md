@@ -1,6 +1,6 @@
 # Google Flow por useapi.net
 
-**Autor:** useapi · **Versão:** 0.1.0 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contato:** support@useapi.net
+**Autor:** useapi · **Versão:** 0.1.1 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contato:** support@useapi.net
 
 Use o Google Flow em workflows, chatflows e agentes do Dify. Gere vídeos com som com Veo 3.1 Lite e Omni 1.2 Flash, gere imagens com Nano Banana, estenda e edite vídeos, aumente a resolução até 4K, transforme em GIF, junte clipes e converse com o agente do Google Flow, o agente criativo do próprio Google, que planeja, escreve storyboards e gera para você. Imagens e vídeos voltam como arquivos do Dify.
 
@@ -14,13 +14,13 @@ Vídeos gastam os créditos do Google Flow da conta Google que os gera. Imagens 
 
 | Plano | Preço por mês | Créditos do Google Flow | Modelos de vídeo | Extras | Vídeos Veo 3.1 Lite (8 s, 720p) |
 |---|---|---|---|---|---|
-| Gratuito | US$ 0 | 50 por dia | Veo 3.1 Lite (8 s), Omni 1.2 Flash (até 10 s) | Nano Banana 2.1 só com raciocínio alto; upscale de imagem para 2K | cerca de 5 por dia |
+| Gratuito | US$ 0 | 50 por dia | Veo 3.1 Lite (8 s), Omni 1.2 Flash (até 10 s) | Nano Banana 3 em 1K, e só os níveis de raciocínio padrão; upscale de imagem para 2K | cerca de 5 por dia |
 | Google AI Plus | US$ 4,99 | 200 por mês | Veo 3.1 Lite (8 s), Omni 1.2 Flash (3 a 15 s) | extensão com Omni 1.2 Flash; upscale de vídeo para 720p e 1080p | cerca de 20 por mês |
 | Google AI Pro | US$ 19,99 | 1.000 por mês | como Google AI Plus | como Google AI Plus | cerca de 100 por mês |
-| Google AI Ultra $99 | US$ 99,99 | 10.000 por mês | como Google AI Plus, mais vídeos Veo 3.1 Lite de 4 e 6 s | upscale de vídeo e imagem para 4K | cerca de 2.000 por mês |
-| Google AI Ultra $199 | US$ 199,99 | 25.000 por mês | como Google AI Ultra $99, mais Veo 3.1 Lite Lower Priority a 0 créditos (só a conta do administrador do plano) | upscale de vídeo e imagem para 4K | cerca de 5.000 por mês |
+| Google AI Ultra $99 | US$ 99,99 | 10.000 por mês | como Google AI Plus, mais vídeos Veo 3.1 Lite de 4 e 6 s | upscale de vídeo para 4K; de imagem para 4K e 8K | cerca de 2.000 por mês |
+| Google AI Ultra $199 | US$ 199,99 | 25.000 por mês | como Google AI Ultra $99, mais Veo 3.1 Lite Lower Priority a 0 créditos (só a conta do administrador do plano) | upscale de vídeo para 4K; de imagem para 4K e 8K | cerca de 5.000 por mês |
 
-Todos os planos geram imagens com Nano Banana 2 Lite, Nano Banana 2.1 e Nano Banana Pro. Preços do Google nos EUA em 2026-10-20, do catálogo da API da useapi.net (`https://api.useapi.net/v1/google-flow/models`, `plans`). Os créditos por plano vêm da [página de planos](https://gemini.google/subscriptions/) e da [página de créditos do Google Flow](https://support.google.com/flow/answer/16526234) do Google, como listados na [documentação do Google Flow](https://useapi.net/docs/api-google-flow-v1) da useapi.net em novembro de 2026. A contagem de vídeos divide esses créditos pelo preço do Veo 3.1 Lite no catálogo (10 créditos por 8 segundos, 5 no Google AI Ultra). A tabela mostra só o custo do plano do Google. A assinatura da useapi.net (US$ 15/mês) é à parte.
+Todos os planos geram imagens com Nano Banana 3, Nano Banana 2.1 e Nano Banana 2 Lite. Preços do Google nos EUA em 2026-12-08, do catálogo da API da useapi.net (`https://api.useapi.net/v1/google-flow/models`, `plans`). Os créditos por plano vêm da [página de planos](https://gemini.google/subscriptions/) e da [página de créditos do Google Flow](https://support.google.com/flow/answer/16526234) do Google, como listados na [documentação do Google Flow](https://useapi.net/docs/api-google-flow-v1) da useapi.net em dezembro de 2026. A contagem de vídeos divide esses créditos pelo preço do Veo 3.1 Lite no catálogo (10 créditos por 8 segundos, 5 no Google AI Ultra). A tabela mostra só o custo do plano do Google. A assinatura da useapi.net (US$ 15/mês) é à parte.
 
 Por que importa: você usa os créditos que já estão no seu plano Google AI em vez de pagar ao Google por clipe, e pode combinar várias contas ([Várias contas Google](#várias-contas-google)).
 
@@ -81,7 +81,7 @@ Adicione cada conta Google do mesmo jeito que a primeira, com [Setup Google Flow
 | `agent_answer_approval` | Responder ao pedido de aprovação do agente | `POST /agent/chats/{chatId}/approval` |
 | `agent_list_chats` | Listar chats do agente do Google Flow | `GET /agent/chats` |
 
-Referências de imagem e vídeo aceitam um ID de mídia ou um arquivo do Dify (PNG, JPEG ou WebP até 20 MB, MP4 até 100 MB). Veo 3.1 Fast, Veo 3.1 Quality e Omni 1.1 Flash não são oferecidos: o Google os desativa em 2026-12-05. As ferramentas de geração retornam texto, JSON, variáveis (`jobid`, `status`, `media_ids`, `file_urls`) e arquivos; as do agente retornam `chat_id`, `status` e `reply`. Os links dos arquivos do Google expiram em cerca de 6 horas; **Obter mídia** dá um novo.
+Referências de imagem e vídeo aceitam um ID de mídia ou um arquivo do Dify (PNG, JPEG ou WebP até 20 MB, MP4 até 100 MB). As ferramentas de geração retornam texto, JSON, variáveis (`jobid`, `status`, `media_ids`, `file_urls`) e arquivos; as do agente retornam `chat_id`, `status` e `reply`. Os links dos arquivos do Google expiram em cerca de 6 horas; **Obter mídia** dá um novo.
 
 ## Exemplos
 

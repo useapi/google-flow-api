@@ -16,7 +16,7 @@ from urllib.parse import quote, urlsplit
 import requests
 
 BASE_URL = "https://api.useapi.net/v1/google-flow"
-USER_AGENT = "dify-plugin-google-flow-useapi/0.1.0"
+USER_AGENT = "dify-plugin-google-flow-useapi/0.1.1"
 MEDIA_HOST = "flow-content.google"
 
 SETUP_TOKEN_URL = "https://useapi.net/docs/start-here/setup-useapi"
