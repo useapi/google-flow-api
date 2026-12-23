@@ -554,6 +554,9 @@
   const closeApproval = (how, label) => {
     const a = state.chat.approval;
     if (!a) return;
+    /* the same turn goes on after an answer (Google's agent since November 10, 2026): what follows goes below the card */
+    const t = turnOf(a.turn);
+    if (t.approval === a.card) t.approval = null;
     a.card.classList.add('gf-approval-done');
     for (const b of a.buttons) b.remove();
     if (how) showMsg(a.msg, label ? `You answered: ${label}.` : 'Answered.');
@@ -812,7 +815,8 @@
   };
   const send = () => sendText($('gf-input').value);
 
-  /* POST /agent/chats/{chatId}/approval {decision}: Approve, Always approve or Reject. It starts the next turn (202). */
+  /* POST /agent/chats/{chatId}/approval {decision}: Approve, Always approve or Reject (202). The turn that asked goes on;
+     an answer about 4 minutes after the request is too late (409): send the message again. */
   const answerApproval = async (decision, label, button, msg) => {
     const chat = state.chat;
     if (state.sending) return;
@@ -822,8 +826,10 @@
       const data = await api.answerApproval(chat.id, decision);
       setSending(null);
       if (state.chat !== chat) return;
+      const asked = chat.approval ? chat.approval.turn : 0;
       closeApproval('answered', label);
-      setUser(data.turn, { text: label });
+      /* the answer continues the turn that asked: its message stays; an older API version started a new turn with it */
+      if (data.turn > asked) setUser(data.turn, { text: label });
       setStatus('running');
       ensureStream();
     } catch (err) {

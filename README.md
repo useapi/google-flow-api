@@ -232,7 +232,7 @@ Is Google Flow working right now? See the [status page](https://useapi.net/statu
 
 Visit our [Discord Server](https://discord.gg/w28uK3cnmF) or [Telegram Channel](https://t.me/use_api) for any support questions and concerns.
 
-We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
+Watch: [a UGC product video made with the Google Flow API](https://youtube.com/shorts/wbUROtDIfGA) and [UGC video ads in n8n](https://youtube.com/shorts/1vPpoNdWHJw). We regularly post guides and tutorials on the [YouTube Channel](https://www.youtube.com/@useapi-net).
 
 ## License
 
