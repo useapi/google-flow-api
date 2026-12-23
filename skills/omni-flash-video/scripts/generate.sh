@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Start one video generation and print its job id. It does not wait; use wait-job.sh.
 # Usage: generate.sh "<prompt>" [key=value ...]
-#   model=omni-flash-1.2 (default) | veo-3.1-lite  (Veo 3.1 Fast, Quality and Omni 1.1 Flash retire in Google Flow on December 5, 2026)
+#   model=omni-flash-1.2 (default) | veo-3.1-lite
 #   aspectRatio=landscape (default) | portrait     duration=8 (default; omni-flash-1.2: 3 to 15, 3 to 10 with start+end frames; veo-3.1-lite: 8, or 4 and 6 on Ultra)
 #   resolution=720p (default) | 360p (omni-flash-1.2 only: a third of the credits)
 #   count=1..4  seed=<int>  referenceImage_1..10=<asset id>  startImage=<asset id>  endImage=<asset id>

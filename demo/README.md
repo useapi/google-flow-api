@@ -10,7 +10,7 @@ A complete chat client for **Google Flow's creative agent**, built on the [Googl
 - **Attach along the way**: the **Attach** menu uploads images from disk, or picks earlier images and videos, characters and voices (built-in or your own) from the account. You can also drop images on the conversation or paste them. Each attachment shows as a chip above the message box with its `@referenceImage_1` style name: click it to put the mention in your text, or just send.
 - **Spending credits**: when the agent asks before generating, a card shows the cost and the number of images and videos, with **Approve**, **Always approve** and **Reject**.
 - **Library**: the account's images and videos, project by project (the main project, or the agent's own), with previews, upload, download, copy id and delete.
-- **Agent settings**: whether the agent asks before spending credits, up to 3 instructions it follows in every chat, and the default image and video models, picked from the models your Google AI subscription includes, with what one generation costs (for example "Veo 3.1 - Fast · 20 credits", "Nano Banana Pro · free").
+- **Agent settings**: whether the agent asks before spending credits, up to 3 instructions it follows in every chat, and the default image and video models, picked from the models your Google AI subscription includes, with what one generation costs (for example "Veo 3.1 - Lite · from 10 credits", "Nano Banana 3 · free").
 
 ## Screenshots
 

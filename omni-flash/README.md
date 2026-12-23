@@ -2,7 +2,7 @@
 
 Batch-generate Omni 1.2 Flash audio-native video through the [Google Flow API](https://useapi.net/docs/api-google-flow-v1?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) — synced dialogue, reference images and characters, start/end frames, and video-to-video edits from a list of prompts.
 
-Full walkthrough: **[How to Generate Audio-Native AI Video with Gemini Omni Flash via the Google Flow API](https://useapi.net/docs/articles/omni-flash-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)** — June 15, 2026 (November 6, 2026)
+Full walkthrough: **[How to Generate Audio-Native AI Video with Gemini Omni Flash via the Google Flow API](https://useapi.net/docs/articles/omni-flash-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)** — June 15, 2026 (December 23, 2026)
 
 `omni-flash.mjs` (Node.js) and `omni-flash.py` (Python) are equivalent implementations — each reads prompts from `prompts.json`, uploads any reference images, start/end frames or source videos, submits each job to [`POST /videos`](https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) in async mode with `model: "omni-flash-1.2"`, polls [`GET /jobs/{jobId}`](https://useapi.net/docs/api-google-flow-v1/get-google-flow-jobs?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api), and downloads every finished MP4.
 
@@ -33,8 +33,6 @@ python3 ./omni-flash.py <API_TOKEN> <EMAIL> [PROMPTS_FILE]
 - **Resolution:** `resolution` is `720p` (default) or `360p`, which costs about half the credits and can be promoted to 720p later with [`POST /videos/upscale`](https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos-upscale?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api).
 
 Every parameter is documented on [POST /videos](https://useapi.net/docs/api-google-flow-v1/post-google-flow-videos?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api). Local image/video paths in `prompts.json` (e.g. `./subject.jpeg`, `./first_image.jpeg`, `./source.mp4`) are inputs **you** supply — they are not included in this repo.
-
-Omni 1.1 Flash (`omni-flash`) retires in Google Flow on December 5, 2026, together with Veo 3.1 Fast and Quality.
 
 ---
 

@@ -2,7 +2,7 @@
 
 Batch-generate images with Nano Banana 3 (`nano-banana-3`, the default, released in Google Flow on December 8, 2026), Nano Banana 2.1 (`nano-banana-2`), and Nano Banana 2 Lite (`nano-banana-2-lite`, Gemini 3.1 Flash-Lite Image) through the [Google Flow API](https://useapi.net/docs/api-google-flow-v1?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api) by [useapi.net](https://useapi.net/?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api).
 
-Full walkthrough: **[How to Generate Nano Banana 2.1 & Nano Banana Pro Images via the Google Flow API](https://useapi.net/docs/articles/google-flow-images-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)** — June 15, 2026 (October 20, 2026)
+Full walkthrough: **[How to Generate Nano Banana 3 & Nano Banana 2.1 Images via the Google Flow API](https://useapi.net/docs/articles/google-flow-images-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)** — June 15, 2026 (December 23, 2026)
 
 `google-flow-images.mjs` (Node.js) and `google-flow-images.py` (Python) are equivalent implementations — each reads prompts from `prompts.json`, uploads any reference images, and calls [`POST /images`](https://useapi.net/docs/api-google-flow-v1/post-google-flow-images?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api). Because that endpoint is **synchronous**, the script writes each result image as soon as the call returns — downloaded from `fifeUrl`, or decoded from `encodedImage` on the rare response where `fifeUrl` is absent.
 
@@ -23,7 +23,7 @@ python3 ./google-flow-images.py <API_TOKEN> <EMAIL> [PROMPTS_FILE]
 
 ## Prompts
 
-`prompts.json` is an array of prompt objects — `prompt` is the only required field; everything else falls back to the defaults (model `nano-banana-3`, four variations, 16:9, 1k). Supported models are `nano-banana-3`, `nano-banana-2`, `nano-banana-2-lite` and `nano-banana-pro`. Google offers Nano Banana Pro on Google AI Ultra only until December 22, 2026: on every other plan, and on Ultra from that day, `nano-banana-pro` runs as `nano-banana-3`. With `nano-banana-3`, `resolution` takes `1k` (default) or `2k` (a paid Google AI plan) and `thinkingLevel` takes `low`, `medium` (default) or `high` (`medium` only on a free account). `imagen-4` is still accepted as a deprecated alias for `nano-banana-2-lite` (Google removed Imagen from Flow in July 2026).
+`prompts.json` is an array of prompt objects — `prompt` is the only required field; everything else falls back to the defaults (model `nano-banana-3`, four variations, 16:9, 1k). Supported models are `nano-banana-3`, `nano-banana-2` and `nano-banana-2-lite`. With `nano-banana-3`, `resolution` takes `1k` (default) or `2k` (a paid Google AI plan) and `thinkingLevel` takes `low`, `medium` (default) or `high` (`medium` only on a free account).
 
 - **Image-to-image:** pass a **local file path** as `reference_1` (uploaded automatically — PNG, JPEG or WebP). `nano-banana-3` accepts up to 14 references (`reference_1`…`reference_14`), the other models up to 10.
 

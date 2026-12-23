@@ -32,7 +32,7 @@ export USEAPI_EMAIL=you@gmail.com       # optional: which connected Google accou
 You need:
 
 1. A useapi.net [API token](https://useapi.net/docs/start-here/setup-useapi?utm_source=github.com&utm_medium=skill&utm_campaign=omni-flash-skill). One [$15/month subscription](https://useapi.net/docs/subscription?utm_source=github.com&utm_medium=skill&utm_campaign=omni-flash-skill) covers every useapi.net API.
-2. A Google account with a Google AI Plus, Pro or Ultra subscription, connected with the [Google Flow setup](https://useapi.net/docs/start-here/setup-google-flow?utm_source=github.com&utm_medium=skill&utm_campaign=omni-flash-skill). An 8-second 720p Omni 1.2 clip costs 24 Flow credits, a 360p draft a third of that. Veo 3.1 Fast, Quality and Omni 1.1 Flash retire in Google Flow on December 5, 2026.
+2. A Google account with a Google AI Plus, Pro or Ultra subscription, connected with the [Google Flow setup](https://useapi.net/docs/start-here/setup-google-flow?utm_source=github.com&utm_medium=skill&utm_campaign=omni-flash-skill). An 8-second 720p Omni 1.2 clip costs 24 Flow credits, a 360p draft a third of that.
 3. `bash`, `curl` and [`jq`](https://jqlang.org/download/).
 
 ## Use it without an agent

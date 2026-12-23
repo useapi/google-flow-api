@@ -45,8 +45,6 @@ scripts/video.sh "..." resolution=360p duration=4
 
 ## Costs and limits (Omni 1.2 Flash, the default model)
 
-Veo 3.1 Fast, Veo 3.1 Quality and Omni 1.1 Flash retire in Google Flow on December 5, 2026; this skill uses `omni-flash-1.2` and `veo-3.1-lite`.
-
 | Duration | Credits at 720p | At 360p |
 |---|---|---|
 | 4 s | 12 | 4 |

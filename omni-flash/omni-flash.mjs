@@ -197,7 +197,7 @@ async function submit(apiToken, url, body, index, prompt) {
 // startImage = start frame (I2V), endImage = end frame (I2V-FL, requires startImage) — the frames are the only input;
 // referenceImage_1..10 = R2V image refs; character_1..10 = POST /characters ids (10 on omni-flash-1.2, 7 on omni-flash);
 // referenceVideo_1 = V2V edit (no duration); referenceAudio_1..5 = system voice name or POST /voices user-voice id;
-// resolution = 720p (default) or 360p; model = 'omni-flash-1.2' (the default, 3–15 s, per-second credits) or 'omni-flash' (Omni 1.1, retires December 5, 2026).
+// resolution = 720p (default) or 360p; model = 'omni-flash-1.2' (the default, 3–15 s, per-second credits).
 async function submitVideo(apiToken, email, prompt, index) {
     const {
         prompt: text, model = MODEL, aspectRatio, duration, resolution, count,

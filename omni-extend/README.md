@@ -1,6 +1,6 @@
 # Long Omni 1.2 Flash videos with extend — Google Flow API (Node.js & Python)
 
-Full walkthrough: [How to Generate Audio-Native AI Video with Gemini Omni Flash via the Google Flow API › Extend a video with Omni 1.2](https://useapi.net/docs/articles/omni-flash-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#extend-a-video-with-omni-12) — June 15, 2026 (November 6, 2026)
+Full walkthrough: [How to Generate Audio-Native AI Video with Gemini Omni Flash via the Google Flow API › Extend a video with Omni 1.2](https://useapi.net/docs/articles/omni-flash-bash?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#extend-a-video-with-omni-12) — June 15, 2026 (December 23, 2026)
 
 Release post with the same story, its requests and the finished 30-second video: [Google Flow: Omni 1.2 Flash, 15-Second Videos, and Extend with Voices](https://useapi.net/blog/261106?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api)
 
