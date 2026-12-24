@@ -4,6 +4,8 @@ Make a photo with Nano Banana 3, split it into layers, recolor one layer and bui
 
 Full walkthrough: **[Google Flow Tools: a film poster you can edit](https://useapi.net/docs/api-google-flow-v1/tools?utm_source=github.com&utm_medium=referral&utm_campaign=google-flow-api#a-film-poster-you-can-edit)**
 
+Watch: [Google Flow API: split one photo into layers, then retype the poster's title](https://youtube.com/shorts/ZpLjvWUZyjo)
+
 <img src="https://media.useapi.net/google-flow/2026-12-23-film-poster-article/thats-my-fish-poster.jpg" alt="Film poster: a woman in a yellow dress pulls a fish away from a jumping alligator, with the title THAT'S MY FISH! in the sky" width="900">
 
 ## What it does
