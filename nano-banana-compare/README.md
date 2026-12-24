@@ -19,7 +19,7 @@ node ./google-flow-nano-banana-compare.mjs <API_TOKEN> <EMAIL> [PROMPTS_FILE]
 python3 ./google-flow-nano-banana-compare.py <API_TOKEN> <EMAIL> [PROMPTS_FILE]
 ```
 
-`PROMPTS_FILE` defaults to `prompts.json`. The script looks the account up by email and checks its `health` field before submitting, and sends no `captchaToken` — the useapi.net worker solves the reCAPTCHA automatically. Output images are named `<model>_<n>.jpg`.
+`PROMPTS_FILE` defaults to `prompts.json`. The script looks the account up by email and checks its `health` field before submitting. You don't need to send a captcha token. Output images are named `<model>_<n>.jpg`.
 
 ## Prompts
 
