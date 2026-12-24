@@ -27,7 +27,7 @@
 ## 快速开始
 
 1. **获取 useapi.net API 令牌**：订阅后复制令牌，见 [Setup useapi.net](https://useapi.net/docs/start-here/setup-useapi?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin)。
-2. **连接 Google 账号**：按照 [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) 操作（自动设置约 5 分钟）。第一个账号赠送 300 个免费验证码额度，可以立即生成。用完后，按同一页面 [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers) 添加验证码服务商密钥。验证码费用约为每 1,000 次生成 0.80 到 3.00 美元，付给服务商。
+2. **连接 Google 账号**：按照 [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) 操作（自动设置约 5 分钟）。第一个账号赠送 300 个免费验证码额度，可以立即生成。用完后，按同一页面 [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers) 添加验证码服务商密钥。验证码费用约为每 1,000 次生成 0.80 到 5.00 美元，付给服务商。
 3. **安装并授权插件，然后生成视频**：在 [Dify 插件市场](https://marketplace.dify.ai/plugins/useapi/google_flow_useapi)安装，或在“插件 > 安装插件 > 本地插件包”中上传 [GitHub releases](https://github.com/useapi/google-flow-api/releases) 里的 `.difypkg`。在“工具”中打开 “Google Flow，由 useapi.net 提供”，点击授权，粘贴令牌并保存。然后在工作流中添加“生成视频”，提示词写 “A paper boat floating on a calm pond at sunrise” 并运行，`.mp4` 会以文件形式返回。
 
 | 凭据 | 必填 | 说明 |
@@ -124,7 +124,7 @@
 
 ## 费用
 
-插件免费；useapi.net 每月 15 美元（包含全部 API）；你自己的 Google AI 方案（含免费方案），视频消耗其 Google Flow 积分，图片不消耗；验证码：第一个账号赠送 300 个，之后使用你自己的服务商，约每 1,000 次生成 0.80 到 3.00 美元。
+插件免费；useapi.net 每月 15 美元（包含全部 API）；你自己的 Google AI 方案（含免费方案），视频消耗其 Google Flow 积分，图片不消耗；验证码：第一个账号赠送 300 个，之后使用你自己的服务商，约每 1,000 次生成 0.80 到 5.00 美元。
 
 ## 隐私
 

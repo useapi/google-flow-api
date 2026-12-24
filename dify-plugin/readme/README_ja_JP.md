@@ -27,7 +27,7 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 ## クイックスタート
 
 1. **useapi.net の API トークンを取得**：サブスクリプションを開始してトークンをコピーします。[Setup useapi.net](https://useapi.net/docs/start-here/setup-useapi?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin)
-2. **Google アカウントを接続**：[Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) に従います（自動セットアップで約 5 分）。最初のアカウントには無料のキャプチャ 300 回分が付くので、すぐに生成できます。使い切ったら、同じページの [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers) に従ってキャプチャサービスのキーを追加します。費用は生成 1,000 回あたり約 0.80〜3.00 ドルで、サービスに支払います。
+2. **Google アカウントを接続**：[Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) に従います（自動セットアップで約 5 分）。最初のアカウントには無料のキャプチャ 300 回分が付くので、すぐに生成できます。使い切ったら、同じページの [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers) に従ってキャプチャサービスのキーを追加します。費用は生成 1,000 回あたり約 0.80〜5.00 ドルで、サービスに支払います。
 3. **プラグインをインストールして認証し、動画を作る**：[Dify マーケットプレイス](https://marketplace.dify.ai/plugins/useapi/google_flow_useapi)からインストールするか、[GitHub releases](https://github.com/useapi/google-flow-api/releases) の `.difypkg` を「プラグイン > プラグインをインストール > ローカルパッケージファイル」からアップロードします。「ツール」で「Google Flow by useapi.net」を開き、認証してトークンを保存します。ワークフローに「動画を生成」を追加し、プロンプト「A paper boat floating on a calm pond at sunrise」で実行すると `.mp4` がファイルで返ります。
 
 | 認証情報 | 必須 | 内容 |
@@ -124,7 +124,7 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 
 ## 費用
 
-プラグインは無料。useapi.net は月額 15 ドル（全 API）。Google はご自身の Google AI プラン（無料プランを含む）で、動画はその Google Flow クレジットを消費し、画像は消費しません。キャプチャは最初のアカウントに無料 300 回分、その後はご自身のサービスで生成 1,000 回あたり約 0.80〜3.00 ドルです。
+プラグインは無料。useapi.net は月額 15 ドル（全 API）。Google はご自身の Google AI プラン（無料プランを含む）で、動画はその Google Flow クレジットを消費し、画像は消費しません。キャプチャは最初のアカウントに無料 300 回分、その後はご自身のサービスで生成 1,000 回あたり約 0.80〜5.00 ドルです。
 
 ## プライバシー
 

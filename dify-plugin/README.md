@@ -27,7 +27,7 @@ Why it matters: you use the credits already in your Google AI plan instead of pa
 ## Quick start
 
 1. **Get a useapi.net API token.** Subscribe and copy your token: [Setup useapi.net](https://useapi.net/docs/start-here/setup-useapi?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin).
-2. **Connect a Google account.** Follow [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) (the automated setup takes about 5 minutes). Your first account comes with 300 free captcha credits, so you can generate right away. When they run out, add a captcha provider key as the same page shows under [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers). Captcha solving costs about $0.80 to $3.00 per 1,000 generations, paid to the provider.
+2. **Connect a Google account.** Follow [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) (the automated setup takes about 5 minutes). Your first account comes with 300 free captcha credits, so you can generate right away. When they run out, add a captcha provider key as the same page shows under [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers). Captcha solving costs about $0.80 to $5.00 per 1,000 generations, paid to the provider.
 3. **Install and authorize the plugin, then make a video.** Install it from the [Dify Marketplace](https://marketplace.dify.ai/plugins/useapi/google_flow_useapi), or upload the `.difypkg` from the [GitHub releases](https://github.com/useapi/google-flow-api/releases) under Plugins > Install plugin > Local package file. In Tools, open "Google Flow by useapi.net", click Authorize, paste the token and save. Then add **Generate video** to a workflow with the prompt "A paper boat floating on a calm pond at sunrise" and run it. The `.mp4` comes back as a file.
 
 ### Credentials
@@ -172,7 +172,7 @@ A failed video names Google's reason. For example, `PUBLIC_ERROR_AUDIO_FILTERED`
 - The plugin is free.
 - useapi.net: $15/month, for every useapi.net API.
 - Google: your own Google AI plan, the free one included. Videos spend its Google Flow credits; images use none.
-- Captcha: 300 free credits with your first Google Flow account, then your own provider at about $0.80 to $3.00 per 1,000 generations.
+- Captcha: 300 free credits with your first Google Flow account, then your own provider at about $0.80 to $5.00 per 1,000 generations.
 
 ## Privacy
 

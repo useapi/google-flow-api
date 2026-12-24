@@ -27,7 +27,7 @@ Por que importa: você usa os créditos que já estão no seu plano Google AI em
 ## Início rápido
 
 1. **Pegue um token de API da useapi.net.** Assine e copie o token: [Setup useapi.net](https://useapi.net/docs/start-here/setup-useapi?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin).
-2. **Conecte uma conta Google.** Siga [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) (a configuração automática leva cerca de 5 minutos). A primeira conta vem com 300 créditos de captcha grátis, então você já pode gerar. Quando acabarem, adicione a chave de um provedor de captcha como a mesma página mostra em [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers). O captcha custa cerca de US$ 0,80 a US$ 3,00 por 1.000 gerações, pagos ao provedor.
+2. **Conecte uma conta Google.** Siga [Setup Google Flow](https://useapi.net/docs/start-here/setup-google-flow?utm_source=marketplace.dify.ai&utm_medium=referral&utm_campaign=dify-plugin) (a configuração automática leva cerca de 5 minutos). A primeira conta vem com 300 créditos de captcha grátis, então você já pode gerar. Quando acabarem, adicione a chave de um provedor de captcha como a mesma página mostra em [Configure Captcha Providers](https://useapi.net/docs/start-here/setup-google-flow#configure-captcha-providers). O captcha custa cerca de US$ 0,80 a US$ 5,00 por 1.000 gerações, pagos ao provedor.
 3. **Instale e autorize o plugin, depois gere um vídeo.** Instale pelo [Marketplace do Dify](https://marketplace.dify.ai/plugins/useapi/google_flow_useapi) ou envie o `.difypkg` das [releases no GitHub](https://github.com/useapi/google-flow-api/releases) em Plugins > Install plugin > Local package file. Em Tools, abra "Google Flow por useapi.net", clique em Authorize, cole o token e salve. Adicione **Gerar vídeo** a um workflow com o prompt "A paper boat floating on a calm pond at sunrise" e execute. O `.mp4` volta como arquivo.
 
 | Credencial | Obrigatória | O que é |
@@ -124,7 +124,7 @@ Adicione Chat com o agente do Google Flow, Ver chat do agente do Google Flow, Re
 
 ## Quanto custa
 
-O plugin é grátis. useapi.net: US$ 15/mês, para todas as APIs. Google: o seu próprio plano Google AI, o gratuito incluído; vídeos gastam os créditos do Google Flow dele e imagens não gastam nada. Captcha: 300 créditos grátis com a primeira conta, depois o seu provedor, cerca de US$ 0,80 a US$ 3,00 por 1.000 gerações.
+O plugin é grátis. useapi.net: US$ 15/mês, para todas as APIs. Google: o seu próprio plano Google AI, o gratuito incluído; vídeos gastam os créditos do Google Flow dele e imagens não gastam nada. Captcha: 300 créditos grátis com a primeira conta, depois o seu provedor, cerca de US$ 0,80 a US$ 5,00 por 1.000 gerações.
 
 ## Privacidade
 
