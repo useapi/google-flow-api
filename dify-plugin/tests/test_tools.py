@@ -9,7 +9,7 @@ import pytest
 from fakes import FakeResponse, make_ctx, outs, run, vars_of
 from useapi_flow import runner
 from useapi_flow.client import UseapiError
-from useapi_flow.handlers import HANDLERS, account_of
+from useapi_flow.handlers import HANDLERS, MAX_FILE_BYTES, account_of
 
 EMAIL = "john@gmail.com"
 HEX = EMAIL.encode().hex()
@@ -23,6 +23,8 @@ CHAT = (
     "c-u12345-email:john@gmail.com-project:f166200a-ea22-461a-bc68-47ff6d3ee500-chat:2a0f1973-d554-4fbc-aa6b-0c372edf182e-bot:google-flow"
 )
 VIDEO_URL = "https://flow-content.google/video/a1d95d21?Expires=1&KeyName=k&Signature=s"
+SVG = f"user:12345-email:{HEX}-svg:e27b5c90-0000-4000-8000-000000000004"
+SVG_PICTURE = SVG.replace("-svg:", "-image:")
 IMAGE_URL = "https://flow-content.google/image/ee2a8a64?Expires=1&KeyName=k&Signature=s"
 NOWAIT = {"wait": False, "return_file": False}
 
@@ -51,6 +53,32 @@ def job(status="completed", kind="video", media=None, **extra):
     if status == "completed":
         record["response"] = {"media": media if media is not None else [video_media()]}
     record.update(extra)
+    return record
+
+
+def layer(ref, mime="image/png", url=IMAGE_URL):
+    return {"mediaGenerationId": ref, "mimeType": mime, "width": 1600, "height": 900, "url": url}
+
+
+def layers_job(layers=None, **extra):
+    record = job(kind="image", tool="image-extract", **extra)
+    if record["status"] == "completed":
+        record["response"] = {"layers": layers if layers is not None else [layer(IMG, "image/jpeg"), layer(IMG2)]}
+    return record
+
+
+SVG_ANSWER = {
+    "mediaGenerationId": SVG,
+    "svg": f'<svg viewBox="0 0 1600 900"><image href="{IMAGE_URL}"/><text>LAKE DAYS</text></svg>',
+    "previewUrl": IMAGE_URL,
+    "layers": [{"mediaGenerationId": IMG, "mimeType": "image/jpeg", "url": IMAGE_URL}],
+}
+
+
+def svg_job(**extra):
+    record = job(kind="image", tool="svg-editor", **extra)
+    if record["status"] == "completed":
+        record["response"] = SVG_ANSWER
     return record
 
 
@@ -132,6 +160,22 @@ CASES = [
         {"prompt": "A cat", "model": "nano-banana-2", "thinkingLevel": "low", "aspectRatio": "1:1", "seed": 7, "count": 1},
     ),
     ("upscale_image", {"image": IMG, "resolution": "4k"}, "POST", "images/upscale", {}, {"mediaGenerationId": IMG, "resolution": "4k"}),
+    (
+        "extract_layers",
+        {"image": IMG, "prompt": "the dog and the lamp", **NOWAIT},
+        "POST",
+        "tools/image-extract",
+        {},
+        {"mediaGenerationId": IMG, "prompt": "the dog and the lamp", "email": EMAIL, "async": True},
+    ),
+    (
+        "make_svg",
+        {"prompt": "A poster", "image": IMG, "aspect_ratio": "2:3", "reference_images": IMG2, **NOWAIT},
+        "POST",
+        "tools/svg-editor",
+        {},
+        {"prompt": "A poster", "mediaGenerationId": IMG, "aspectRatio": "2:3", "reference_1": IMG2, "email": EMAIL, "async": True},
+    ),
     ("video_to_gif", {"video": VID}, "POST", "videos/gif", {}, {"mediaGenerationId": VID}),
     (
         "concatenate_videos",
@@ -165,6 +209,8 @@ ROUTES = [
     ("POST", "videos/concatenate", {"encodedVideo": base64.b64encode(b"mp4").decode()}),
     ("POST", "images/upscale", {"encodedImage": base64.b64encode(b"jpg").decode()}),
     ("POST", "images", {"jobId": JOB, "media": [image_media()]}),
+    ("POST", "tools/image-extract", layers_job(status="created")),
+    ("POST", "tools/svg-editor", svg_job(status="created")),
     ("POST", "videos", job(status="created")),
     ("POST", "agent/chats", {"chatId": CHAT, "status": "running"}),
     ("GET", "agent/chats/", chat()),
@@ -187,7 +233,7 @@ def test_request(name, params, method, path, query, body):
     if body is not None:
         for key, value in body.items():
             assert call.body.get(key) == value, (call.body, key)
-    assert call.headers["User-Agent"] == "dify-plugin-google-flow-useapi/0.1.1"
+    assert call.headers["User-Agent"] == "dify-plugin-google-flow-useapi/0.1.2"
     assert call.headers["Authorization"] == "Bearer user:12345-test"
 
 
@@ -199,6 +245,7 @@ def test_request(name, params, method, path, query, body):
     [
         ("generate_video", {"prompt": "x", **NOWAIT}, "videos"),
         ("generate_image", {"prompt": "x", "return_file": False}, "images"),
+        ("make_svg", {"prompt": "x", **NOWAIT}, "tools/svg-editor"),
         ("agent_chat", {"message": "x", "wait": False}, "agent/chats"),
     ],
 )
@@ -214,6 +261,7 @@ def test_empty_email_is_left_out_so_useapi_rotates(name, params, path):
     [
         ("generate_video", {"prompt": "x", **NOWAIT}, "videos"),
         ("generate_image", {"prompt": "x", "return_file": False}, "images"),
+        ("make_svg", {"prompt": "x", **NOWAIT}, "tools/svg-editor"),
         ("agent_chat", {"message": "x", "wait": False}, "agent/chats"),
     ],
 )
@@ -660,3 +708,152 @@ def test_agent_last_error_dict_is_formatted():
     failed["lastError"] = "plain text"
     items = run(HANDLERS["agent_get_chat"], make_ctx([("GET", "agent/chats/", failed)])[0], {"chat_id": CHAT})
     assert "failed: plain text." in items[0].value
+
+
+# --------------------------------------------------------------- Google Flow Tools: layers and SVG
+
+RAW_SVG = b'<svg viewBox="0 0 1600 900"><image href="data:image/jpeg;base64,AAAA"/><text>LAKE DAYS</text></svg>'
+PICTURE = ("GET", "/image/", FakeResponse(200, content=b"picture", headers={"Content-Type": "image/jpeg"}))
+RAW = ("GET", f"assets/{SVG}", FakeResponse(200, content=RAW_SVG, headers={"Content-Type": "image/svg+xml"}))
+
+
+def test_layers_come_back_in_order_with_the_right_file_types():
+    png = "https://flow-content.google/png/1?Expires=1&KeyName=k&Signature=s"
+    done = layers_job([layer(IMG, "image/jpeg"), layer(IMG2, url=png)])
+    ctx, session, clock = make_ctx(
+        [
+            ("POST", "tools/image-extract", layers_job(status="created")),
+            ("GET", "jobs/", [layers_job(status="started"), done]),
+            PICTURE,
+            ("GET", "/png/", FakeResponse(200, content=b"cutout", headers={"Content-Type": "image/png"})),
+        ]
+    )
+    items = run(HANDLERS["extract_layers"], ctx, {"image": IMG})
+    assert clock.sleeps == [10, 10]
+    message = outs(items, "text")[0].value
+    assert "2 layer(s)" in message and "1. background" in message and "2. object" in message
+    v = vars_of(items)
+    assert v["media_ids"] == [IMG, IMG2] and v["file_urls"] == [IMAGE_URL, png] and v["status"] == "completed"
+    assert [b.meta for b in outs(items, "blob")] == [
+        {"mime_type": "image/jpeg", "filename": "google-flow-layer-1.jpg"},
+        {"mime_type": "image/png", "filename": "google-flow-layer-2.png"},
+    ]
+    assert all("Authorization" not in c.headers for c in session.calls if c.host == "flow-content.google")
+
+
+def test_a_layer_without_a_link_is_named_and_skipped():
+    ctx, _, _ = make_ctx([("POST", "tools/image-extract", layers_job([layer(IMG, "image/jpeg"), layer(IMG2, url=None)])), PICTURE])
+    items = run(HANDLERS["extract_layers"], ctx, {"image": IMG})
+    assert "link not ready yet" in items[0].value and vars_of(items)["media_ids"] == [IMG, IMG2]
+    assert len(outs(items, "blob")) == 1
+
+
+def test_layers_upload_a_file_first_and_need_an_image():
+    ctx, session, _ = make_ctx(ROUTES)
+    run(HANDLERS["extract_layers"], ctx, {"image_file": FakeFile(), "email": EMAIL, **NOWAIT})
+    assert [c.path for c in session.calls] == [f"assets/{EMAIL}", "tools/image-extract"]
+    assert session.calls[-1].body["mediaGenerationId"] == IMG
+    ctx, session, _ = make_ctx(ROUTES)
+    with pytest.raises(UseapiError, match="image_file"):
+        run(HANDLERS["extract_layers"], ctx, {"prompt": "x"})
+    assert not session.calls
+
+
+def test_svg_attaches_the_complete_file_and_its_picture():
+    ctx, session, _ = make_ctx([("POST", "tools/svg-editor", svg_job()), RAW, PICTURE])
+    items = run(HANDLERS["make_svg"], ctx, {"prompt": "A poster with the title LAKE DAYS"})
+    blobs = outs(items, "blob")
+    assert [b.meta["filename"] for b in blobs] == ["google-flow.svg", "google-flow-svg-picture.jpg"]
+    assert blobs[0].value == RAW_SVG and blobs[0].meta["mime_type"] == "image/svg+xml"
+    raw = next(c for c in session.calls if c.path == f"assets/{SVG}")
+    assert raw.query == {"raw": "true"} and raw.host == "api.useapi.net" and raw.headers["Authorization"] == "Bearer user:12345-test"
+    v = vars_of(items)
+    assert v["svg_id"] == SVG and v["media_ids"] == [SVG_PICTURE] and v["file_urls"] == [IMAGE_URL]
+    assert outs(items, "json")[0].value["response"]["svg"] == "(omitted)"
+
+
+def test_svg_falls_back_to_the_linked_text():
+    refused = ("GET", f"assets/{SVG}", FakeResponse(503, {"error": "not ready", "code": 503}))
+    ctx, _, _ = make_ctx([("POST", "tools/svg-editor", svg_job()), refused, PICTURE])
+    items = run(HANDLERS["make_svg"], ctx, {"prompt": "x"})
+    assert outs(items, "blob")[0].value == SVG_ANSWER["svg"].encode()
+    assert any("could not be attached" in o.value and "6 hours" in o.value for o in outs(items, "text"))
+
+
+def test_svg_needs_a_prompt_or_an_image():
+    ctx, session, _ = make_ctx(ROUTES)
+    with pytest.raises(UseapiError, match="prompt"):
+        run(HANDLERS["make_svg"], ctx, {"reference_images": IMG})
+    assert not session.calls
+    run(HANDLERS["make_svg"], ctx, {"image": IMG, **NOWAIT})
+    assert session.calls[-1].body == {"mediaGenerationId": IMG, "email": EMAIL, "async": True}
+
+
+@pytest.mark.parametrize("record,count", [(layers_job(), 2), (svg_job(), 2)], ids=["layers", "svg"])
+def test_get_job_returns_the_files_of_a_tool_job(record, count):
+    ctx, _, _ = make_ctx([("GET", "jobs/", record), RAW, PICTURE])
+    items = run(HANDLERS["get_job"], ctx, {"jobid": JOB})
+    assert len(outs(items, "blob")) == count and vars_of(items)["jobid"] == JOB
+
+
+def test_get_media_opens_a_saved_svg():
+    answers = [FakeResponse(200, SVG_ANSWER), FakeResponse(200, content=RAW_SVG, headers={"Content-Type": "image/svg+xml"})]
+    ctx, _, _ = make_ctx([("GET", f"assets/{SVG}", answers), PICTURE])
+    items = run(HANDLERS["get_media"], ctx, {"media_id": SVG})
+    assert SVG in items[0].value and vars_of(items)["file_url"] == IMAGE_URL
+    assert outs(items, "blob")[0].value == RAW_SVG
+
+
+def test_a_plan_without_the_tools_and_a_used_up_day_are_readable():
+    plan = FakeResponse(400, {"error": "Image Extract needs a paid Google AI plan.", "code": 400})
+    ctx, _, _ = make_ctx([("POST", "tools/image-extract", plan)])
+    with pytest.raises(UseapiError, match="plan does not include this"):
+        run(HANDLERS["extract_layers"], ctx, {"image": IMG})
+    used = layers_job(status="failed", error="The daily limit for Image Extract is used up on this Google account", code=429)
+    ctx, _, _ = make_ctx([("POST", "tools/image-extract", layers_job(status="created")), ("GET", "jobs/", used)])
+    with pytest.raises(UseapiError, match="daily limit for Image Extract"):
+        run(HANDLERS["extract_layers"], ctx, {"image": IMG})
+
+
+@pytest.mark.parametrize(
+    "params,message",
+    [
+        ({"image": IMG, "reference_images": IMG2}, "need a prompt"),
+        ({"prompt": "x", "image": IMG, "reference_images": ",".join([IMG2] * 14)}, "at most 14 pictures"),
+        ({"prompt": "x", "image": IMG, "reference_image_files": [FakeFile() for _ in range(14)]}, "at most 14 pictures"),
+    ],
+)
+def test_svg_picture_rules_stop_before_any_upload(params, message):
+    ctx, session, _ = make_ctx(ROUTES)
+    with pytest.raises(UseapiError, match=message):
+        run(HANDLERS["make_svg"], ctx, params)
+    assert not session.calls
+
+
+def test_a_file_dify_would_refuse_is_left_as_a_link():
+    assert MAX_FILE_BYTES == 50 * 1024 * 1024
+    big = {"Content-Length": str(51 * 1024 * 1024)}
+    raw = ("GET", f"assets/{SVG}", FakeResponse(200, content=RAW_SVG, headers={"Content-Type": "image/svg+xml", **big}))
+    picture = ("GET", "/image/", FakeResponse(200, content=b"x", headers={"Content-Type": "image/jpeg", **big}))
+    ctx, _, _ = make_ctx([("POST", "tools/svg-editor", svg_job()), raw, picture])
+    items = run(HANDLERS["make_svg"], ctx, {"prompt": "x"})
+    assert [b.value for b in outs(items, "blob")] == [SVG_ANSWER["svg"].encode()]
+    said = " ".join(o.value for o in outs(items, "text"))
+    assert "it is 51 MB." in said and "tries the complete file again" not in said
+    assert vars_of(items)["file_urls"] == [IMAGE_URL]
+
+
+def test_a_refused_tool_job_says_what_to_change():
+    failed = svg_job(status="failed", error="Google refused the text (PUBLIC_ERROR_UNSAFE_GENERATION).", code=400)
+    ctx, _, _ = make_ctx([("GET", "jobs/", failed)])
+    with pytest.raises(UseapiError) as e:
+        run(HANDLERS["get_job"], ctx, {"jobid": JOB})
+    assert "Change the prompt or the picture" in str(e.value) and ".." not in str(e.value) and "switch models" not in str(e.value)
+
+
+def test_an_svg_job_without_its_id_is_readable():
+    record = svg_job()
+    record["response"] = {}
+    ctx, _, _ = make_ctx([("GET", "jobs/", record)])
+    items = run(HANDLERS["get_job"], ctx, {"jobid": JOB})
+    assert "not in the answer yet" in items[0].value and "None" not in items[0].value

@@ -16,7 +16,7 @@ from urllib.parse import quote, urlsplit
 import requests
 
 BASE_URL = "https://api.useapi.net/v1/google-flow"
-USER_AGENT = "dify-plugin-google-flow-useapi/0.1.1"
+USER_AGENT = "dify-plugin-google-flow-useapi/0.1.2"
 MEDIA_HOST = "flow-content.google"
 
 SETUP_TOKEN_URL = "https://useapi.net/docs/start-here/setup-useapi"
@@ -260,7 +260,7 @@ class Client:
             raise UseapiError(f"Refusing to download a file from outside https://{MEDIA_HOST}.")
         end = None if budget is None else time.monotonic() + budget  # total-time limit; the read timeout is per read
         if budget is not None:
-            timeout = max(1.0, min(timeout, budget))
+            timeout = max(1.0, min(timeout, budget, 30))  # of each read: a stalled one must not outlast the budget by more
         try:
             resp = self.http.get(
                 url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=timeout, stream=True, allow_redirects=False
@@ -275,20 +275,52 @@ class Client:
                 f"The media link answered {resp.status_code}. Links expire after about 6 hours: use 'Get media' for a fresh one.",
                 resp.status_code,
             )
+        blob = self._read(resp, max_bytes, end)
+        content_type = resp.headers.get("Content-Type", "application/octet-stream").split(";")[0].strip()
+        return blob, content_type
+
+    def download_svg(self, ref: str, timeout: float = DOWNLOAD_TIMEOUT, max_bytes: int | None = None, budget: float | None = None) -> bytes:
+        """The complete SVG file of an -svg: id, with its pictures built in. It comes from the API itself, so the token is sent."""
+        end = None if budget is None else time.monotonic() + budget
+        if budget is not None:
+            timeout = max(1.0, min(timeout, budget, 30))  # of each read: a stalled one must not outlast the budget by more
+        try:
+            resp = self.http.get(
+                self.url(f"assets/{enc(ref)}?raw=true"),
+                headers=self._headers({"Accept": "image/svg+xml, application/json"}),
+                timeout=timeout,
+                stream=True,
+                allow_redirects=False,
+            )
+        except requests.Timeout as e:
+            raise UseapiError(f"The SVG download did not finish within {int(timeout)} seconds.") from e
+        except requests.RequestException as e:
+            raise UseapiError(f"Could not reach api.useapi.net: {e.__class__.__name__}") from e
+        if resp.status_code != 200:
+            message = describe_error(resp.status_code, _parse_body(resp), resp.headers)
+            resp.close()
+            raise UseapiError(message, resp.status_code)
+        return self._read(resp, max_bytes, end)
+
+    @staticmethod
+    def _read(resp: requests.Response, max_bytes: int | None, end: float | None) -> bytes:
+        """The body of a streamed answer, within a size and a time limit."""
         length = resp.headers.get("Content-Length")
         if max_bytes and length and length.isdigit() and int(length) > max_bytes:
             resp.close()
             raise FileTooLarge(int(length))
         chunks: list[bytes] = []
         total = 0
-        for chunk in resp.iter_content(chunk_size=1 << 16):
-            if end is not None and time.monotonic() > end:
-                resp.close()
-                raise UseapiError("The file download ran out of time.")
-            total += len(chunk)
-            if max_bytes and total > max_bytes:
-                resp.close()
-                raise FileTooLarge(total)
-            chunks.append(chunk)
-        content_type = resp.headers.get("Content-Type", "application/octet-stream").split(";")[0].strip()
-        return b"".join(chunks), content_type
+        try:
+            for chunk in resp.iter_content(chunk_size=1 << 16):
+                if end is not None and time.monotonic() > end:
+                    resp.close()
+                    raise UseapiError("The file download ran out of time.")
+                total += len(chunk)
+                if max_bytes and total > max_bytes:
+                    resp.close()
+                    raise FileTooLarge(total)
+                chunks.append(chunk)
+        except requests.RequestException as e:
+            raise UseapiError(f"The file download broke off: {e.__class__.__name__}") from e
+        return b"".join(chunks)

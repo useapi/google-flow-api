@@ -4,7 +4,7 @@ Local notes, not shipped in the package (`dev/` is in `.difyignore`). Rules as c
 
 ## What the Marketplace requires
 
-- **One file per PR**: the `.difypkg` only, at `useapi/google_flow_useapi/google_flow_useapi-0.1.1.difypkg`.
+- **One file per PR** (plus the removal of the version before it): the `.difypkg` only, at `useapi/google_flow_useapi/google_flow_useapi-0.1.2.difypkg`.
 - **Public source repository**: `https://github.com/useapi/google-flow-api` (folder `dify-plugin/`), in `manifest.yaml` `repo` and linked in `README.md`. Push the folder before the PR, because the README links to it.
 - **Manifest**: author, name, version, type `plugin`, icon in `_assets/`, privacy, repo, contact email, en_US label and description, runner. All present.
 - **PRIVACY.md** in the package, referenced by `privacy:`. Present.
@@ -20,7 +20,7 @@ Generated images and videos come back from the API as Google's signed links on `
 
 - `flow-content.google` is declared in `manifest.yaml` `network.domains`, next to `api.useapi.net`;
 - `Client.download_media` refuses any URL that is not `https://flow-content.google/...`, does not follow redirects, and sends no token;
-- each file is capped at 150 MB, and "Attach the files" (`return_file`) turns downloading off, leaving the links in `file_urls`.
+- each file is capped at 50 MB (Dify's own limit, `PLUGIN_MAX_FILE_SIZE`), and "Attach the files" (`return_file`) turns downloading off, leaving the links in `file_urls`.
 
 Images that come back without a link carry the image as base64 instead; Upscale image, Video to GIF and Join videos always return base64. Those are decoded locally and need no download.
 
@@ -33,14 +33,14 @@ The API's sync mode can hold a video request for up to 600 seconds, which is all
 1. Review and commit `dify-plugin/` in `useapi/google-flow-api`, add a "Use in Dify" section to the repo README, then push.
 2. Rebuild the package from the pushed tree (download `dify-plugin-linux-amd64` from https://github.com/langgenius/dify-plugin-daemon/releases):
    ```bash
-   dify plugin package ./dify-plugin -o google_flow_useapi-0.1.1.difypkg
+   dify plugin package ./dify-plugin -o google_flow_useapi-0.1.2.difypkg
    ```
-3. Attach it to a GitHub release (`gh release create dify-v0.1.1 google_flow_useapi-0.1.1.difypkg`), since the READMEs point to Releases for manual install.
+3. Attach it to a GitHub release (`gh release create dify-v0.1.2 google_flow_useapi-0.1.2.difypkg`), since the READMEs point to Releases for manual install.
 4. Install it on Dify Cloud (Plugins > Install plugin > Local package file) and run List Google accounts, Generate image and Generate video, then tick the testing checkbox in `pr-body.md` and replace the limitation line.
 5. Fill `TODO(owner): dated price comparison` in `pr-body.md`.
-6. Fork `langgenius/dify-plugins`, add the single file `useapi/google_flow_useapi/google_flow_useapi-0.1.1.difypkg`, push to the fork.
+6. Fork `langgenius/dify-plugins`, add the single file `useapi/google_flow_useapi/google_flow_useapi-0.1.2.difypkg`, push to the fork.
 7. Open the PR to `main`:
-   - Title: `Update Google Flow by useapi.net tool plugin (useapi/google_flow_useapi) 0.1.1`
+   - Title: `Update Google Flow by useapi.net tool plugin (useapi/google_flow_useapi) 0.1.2`
    - Body: `dev/pr-body.md`.
    - Risk: Medium.
 8. Wait for `pre-check-plugin`. Once merged, the plugin is listed automatically.

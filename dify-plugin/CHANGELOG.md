@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 (2026-12-23)
+
+- New tool Split image into layers: a clean background and one transparent PNG per object, with Image Extract from Google Flow Tools.
+- New tool Make an editable SVG: a poster, card or drawing with text you can edit, from a prompt, an image or both, with the SVG Editor from Google Flow Tools. The `.svg` file has its pictures built in.
+- Get job status returns the layers and the SVG of these jobs, and Get media opens a saved SVG by its `svg_id`.
+- Both new tools need Google AI Plus or higher and use no Google Flow credits.
+- A file over 50 MB no longer makes the whole tool call fail. The tool returns its link instead.
+
 ## 0.1.1 (2026-12-23)
 
 - Generate image: Nano Banana 3, with up to 14 reference images, a thinking level and a resolution of 1K or 2K (2K on a paid plan). It replaces Nano Banana Pro, which Google retired on 2026-12-22: a workflow that still sends `nano-banana-pro` runs on Nano Banana 3.

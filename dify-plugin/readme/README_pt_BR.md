@@ -1,6 +1,6 @@
 # Google Flow por useapi.net
 
-**Autor:** useapi · **Versão:** 0.1.1 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contato:** support@useapi.net
+**Autor:** useapi · **Versão:** 0.1.2 · **Tipo:** ferramenta · **Código-fonte:** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **Contato:** support@useapi.net
 
 Use o Google Flow em workflows, chatflows e agentes do Dify. Gere vídeos com som com Veo 3.1 Lite e Omni 1.2 Flash, gere imagens com Nano Banana, estenda e edite vídeos, aumente a resolução até 4K, transforme em GIF, junte clipes e converse com o agente do Google Flow, o agente criativo do próprio Google, que planeja, escreve storyboards e gera para você. Imagens e vídeos voltam como arquivos do Dify.
 
@@ -15,7 +15,7 @@ Vídeos gastam os créditos do Google Flow da conta Google que os gera. Imagens 
 | Plano | Preço por mês | Créditos do Google Flow | Modelos de vídeo | Extras | Vídeos Veo 3.1 Lite (8 s, 720p) |
 |---|---|---|---|---|---|
 | Gratuito | US$ 0 | 50 por dia | Veo 3.1 Lite (8 s), Omni 1.2 Flash (até 10 s) | Nano Banana 3 em 1K, e só os níveis de raciocínio padrão; upscale de imagem para 2K | cerca de 5 por dia |
-| Google AI Plus | US$ 4,99 | 200 por mês | Veo 3.1 Lite (8 s), Omni 1.2 Flash (3 a 15 s) | extensão com Omni 1.2 Flash; upscale de vídeo para 720p e 1080p | cerca de 20 por mês |
+| Google AI Plus | US$ 4,99 | 200 por mês | Veo 3.1 Lite (8 s), Omni 1.2 Flash (3 a 15 s) | extensão com Omni 1.2 Flash; upscale de vídeo para 720p e 1080p; camadas de imagem e SVG editável | cerca de 20 por mês |
 | Google AI Pro | US$ 19,99 | 1.000 por mês | como Google AI Plus | como Google AI Plus | cerca de 100 por mês |
 | Google AI Ultra $99 | US$ 99,99 | 10.000 por mês | como Google AI Plus, mais vídeos Veo 3.1 Lite de 4 e 6 s | upscale de vídeo para 4K; de imagem para 4K e 8K | cerca de 2.000 por mês |
 | Google AI Ultra $199 | US$ 199,99 | 25.000 por mês | como Google AI Ultra $99, mais Veo 3.1 Lite Lower Priority a 0 créditos (só a conta do administrador do plano) | upscale de vídeo para 4K; de imagem para 4K e 8K | cerca de 5.000 por mês |
@@ -56,7 +56,7 @@ Adicione cada conta Google do mesmo jeito que a primeira, com [Setup Google Flow
 
 ## Ferramentas
 
-20 ferramentas. IDs de mídia têm a forma `user:12345-email:...-video:<id>`; passe-os entre nós como variáveis. Endpoints relativos a `https://api.useapi.net/v1/google-flow`.
+22 ferramentas. IDs de mídia têm a forma `user:12345-email:...-video:<id>`; passe-os entre nós como variáveis. Endpoints relativos a `https://api.useapi.net/v1/google-flow`.
 
 | Ferramenta | Nome | Endpoint |
 |---|---|---|
@@ -69,6 +69,8 @@ Adicione cada conta Google do mesmo jeito que a primeira, com [Setup Google Flow
 | `upscale_video` | Aumentar resolução do vídeo | `POST /videos/upscale` |
 | `generate_image` | Gerar imagem | `POST /images` |
 | `upscale_image` | Aumentar resolução da imagem | `POST /images/upscale` |
+| `extract_layers` | Separar imagem em camadas | `POST /tools/image-extract` |
+| `make_svg` | Criar um SVG editável | `POST /tools/svg-editor` |
 | `video_to_gif` | Vídeo para GIF | `POST /videos/gif` |
 | `concatenate_videos` | Juntar vídeos | `POST /videos/concatenate` |
 | `upload_image` | Enviar imagem ou vídeo | `POST /assets/{email}` |
@@ -82,6 +84,8 @@ Adicione cada conta Google do mesmo jeito que a primeira, com [Setup Google Flow
 | `agent_list_chats` | Listar chats do agente do Google Flow | `GET /agent/chats` |
 
 Referências de imagem e vídeo aceitam um ID de mídia ou um arquivo do Dify (PNG, JPEG ou WebP até 20 MB, MP4 até 100 MB). As ferramentas de geração retornam texto, JSON, variáveis (`jobid`, `status`, `media_ids`, `file_urls`) e arquivos; as do agente retornam `chat_id`, `status` e `reply`. Os links dos arquivos do Google expiram em cerca de 6 horas; **Obter mídia** dá um novo.
+
+**Separar imagem em camadas** devolve primeiro o fundo completo (JPEG) e depois um PNG transparente por objeto, todos do tamanho da imagem inteira. **Criar um SVG editável** devolve um arquivo `.svg` com as imagens embutidas e uma imagem do resultado, e o texto pode ser editado. Com o `svg_id`, **Obter mídia** devolve o SVG de novo. As duas exigem um plano pago, não gastam créditos e costumam levar de 30 a 100 segundos. Limite por conta e por dia: 30 separações em camadas e 15 SVGs no Google AI Plus e Pro, 120 e 60 no Google AI Ultra. Se você anexar um arquivo de imagem e tiver contas no plano gratuito, informe o e-mail de uma conta com plano pago.
 
 ## Exemplos
 

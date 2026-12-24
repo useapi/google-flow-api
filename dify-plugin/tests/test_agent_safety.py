@@ -4,7 +4,7 @@ tool invoke error, so no tool may emit one in any path."""
 from __future__ import annotations
 
 import pytest
-from test_tools import CASES, CHAT, JOB, VID, chat, job, video_media
+from test_tools import CASES, CHAT, IMG, JOB, VID, chat, job, layers_job, svg_job, video_media
 
 from fakes import make_ctx
 from useapi_flow import runner
@@ -47,6 +47,13 @@ def test_job_tools_never_emit_empty(name, state):
     if record["status"] in ("created", "started"):
         assert JOB in items[0].value and "get_job" in items[0].value
         assert any(o.kind == "var" and o.name == "jobid" and o.value == JOB for o in items)
+
+
+@pytest.mark.parametrize("record", [layers_job(), layers_job([]), svg_job(), layers_job(status="started"), svg_job(status="created")])
+@pytest.mark.parametrize("name,params", [("extract_layers", {"image": IMG}), ("make_svg", {"prompt": "x"}), ("get_job", {"jobid": JOB})])
+def test_google_flow_tools_never_emit_empty(name, params, record):
+    ctx, _, _ = make_ctx([("POST", "", record), ("GET", "jobs/", record)])
+    assert_clean(list(runner.outputs(ctx, name, {**params, "max_wait_seconds": 30, "return_file": False})))
 
 
 @pytest.mark.parametrize("name", list(JOB_TOOLS))

@@ -30,7 +30,7 @@ def test_provider_loads_in_sdk():
 def test_manifest_fields():
     manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text())
     assert manifest["author"] == "useapi" and manifest["name"] == "google_flow_useapi"
-    assert manifest["version"] == "0.1.1"
+    assert manifest["version"] == "0.1.2"
     assert manifest["network"]["domains"] == ["api.useapi.net", "flow-content.google"]
     assert set(manifest["label"]) == LANGS and set(manifest["description"]) == LANGS
     for text in manifest["description"].values():

@@ -10,6 +10,8 @@ ENDPOINTS = {
     "upscale_video": ("POST /videos/upscale", "videos-upscale"),
     "generate_image": ("POST /images", "images"),
     "upscale_image": ("POST /images/upscale", "images-upscale"),
+    "extract_layers": ("POST /tools/image-extract", "tools-image-extract"),
+    "make_svg": ("POST /tools/svg-editor", "tools-svg-editor"),
     "video_to_gif": ("POST /videos/gif", "videos-gif"),
     "concatenate_videos": ("POST /videos/concatenate", "videos-concatenate"),
     "upload_image": ("POST /assets/{email}", "assets-upload"),

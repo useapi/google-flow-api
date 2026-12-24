@@ -9,10 +9,10 @@ identity:
     pt_BR: Ver status do job
 description:
   human:
-    en_US: Check a video or image job, optionally wait for it, and return its images or videos as files.
-    zh_Hans: 查询视频或图片任务，可选择等待完成，并以文件返回图片或视频。
-    ja_JP: 動画または画像のジョブを確認し、必要なら完了まで待って画像や動画をファイルで返します。
-    pt_BR: Consulta um job de vídeo ou imagem, opcionalmente aguarda e retorna as imagens ou vídeos como arquivos.
+    en_US: Check a video, image, layer or SVG job, optionally wait for it, and return its files.
+    zh_Hans: 查询视频、图片、图层或 SVG 任务，可选择等待完成，并返回文件。
+    ja_JP: 動画、画像、レイヤー、SVG のジョブを確認し、必要なら完了まで待ってファイルを返します。
+    pt_BR: Consulta um job de vídeo, imagem, camadas ou SVG, opcionalmente aguarda e retorna os arquivos.
   llm: Get a Google Flow job by jobid. Returns its status; when completed, the media ids, the links and the files. Use it when a generation is still running.
 parameters:
 - name: jobid
@@ -24,11 +24,11 @@ parameters:
     ja_JP: ジョブ ID
     pt_BR: ID do job
   human_description:
-    en_US: The jobid returned by a video or image generation.
-    zh_Hans: 视频或图片生成返回的任务 ID（jobid）。
-    ja_JP: 動画または画像の生成で返された jobid。
-    pt_BR: O jobid retornado por uma geração de vídeo ou imagem.
-  llm_description: The jobid from Generate video, Extend video, Upscale video or Generate image, e.g. j1117...-u12345-email:john@gmail.com-bot:google-flow.
+    en_US: The jobid returned by a video, image, layer or SVG tool.
+    zh_Hans: 视频、图片、图层或 SVG 工具返回的任务 ID（jobid）。
+    ja_JP: 動画、画像、レイヤー、SVG のツールで返された jobid。
+    pt_BR: O jobid retornado por uma ferramenta de vídeo, imagem, camadas ou SVG.
+  llm_description: The jobid from Generate video, Extend video, Upscale video, Generate image, Split image into layers or Make an editable SVG, e.g. j1117...-u12345-email:john@gmail.com-bot:google-flow.
   form: llm
 - name: wait
   type: boolean
@@ -71,10 +71,10 @@ parameters:
     ja_JP: ファイルを添付
     pt_BR: Anexar os arquivos
   human_description:
-    en_US: Download the finished images or videos and return them as files (up to 150 MB each).
-    zh_Hans: 下载生成的图片或视频并作为文件返回（每个最大 150 MB）。
-    ja_JP: 完成した画像や動画をダウンロードしてファイルとして返します（各 150 MB まで）。
-    pt_BR: Baixa as imagens ou vídeos prontos e retorna como arquivos (até 150 MB cada).
+    en_US: Download the finished images or videos and return them as files (up to 50 MB each).
+    zh_Hans: 下载生成的图片或视频并作为文件返回（每个最大 50 MB）。
+    ja_JP: 完成した画像や動画をダウンロードしてファイルとして返します（各 50 MB まで）。
+    pt_BR: Baixa as imagens ou vídeos prontos e retorna como arquivos (até 50 MB cada).
   form: form
   default: true
 output_schema:
@@ -92,6 +92,8 @@ output_schema:
       type: array
       items:
         type: string
+    svg_id:
+      type: string
 extra:
   python:
     source: tools/get_job.py

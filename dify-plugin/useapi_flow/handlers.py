@@ -32,7 +32,7 @@ POLL_SECONDS = 10
 DEFAULT_WAIT = 120  # agent friendly: a Dify agent turn stays short
 MAX_WAIT = 420  # leaves room for file downloads under Dify's default 600 s plugin execution limit
 DOWNLOAD_DEADLINE = 570  # seconds from the tool's start: no file download begins or runs past this
-MAX_FILE_BYTES = 150 * 1024 * 1024
+MAX_FILE_BYTES = 50 * 1024 * 1024  # Dify refuses a larger file from a plugin (PLUGIN_MAX_FILE_SIZE) and fails the whole call
 RUNNING = ("created", "started")  # job states before completed / failed
 
 # Active models only (catalog lifecycle.status == "active"). Retiring models are not offered.
@@ -56,7 +56,8 @@ PLAN_NAMES = {
 }
 
 SECRET_KEYS = ("accountCookies", "flowCookies", "sessionData", "cookies")
-BULKY_KEYS = ("encodedImage", "encodedVideo", "encodedGif", "ui")
+BULKY_KEYS = ("encodedImage", "encodedVideo", "encodedGif", "ui", "svg")
+IMAGE_EXT = {"image/png": "png", "image/webp": "webp"}  # every other image is a JPEG
 
 
 @dataclass
@@ -335,12 +336,11 @@ def files_out(ctx: Ctx, items: list[dict[str, Any]], stem: str) -> Iterator[Out]
         if budget <= 0 and not item.get("b64"):
             yield text("The remaining files were not attached because of time (Dify stops a tool call at 600 seconds). Download them from file_urls.")
             return
-        ext = "mp4" if item["kind"] == "video" else "jpg"
-        name = f"{stem}-{n}.{ext}" if len(items) > 1 else f"{stem}.{ext}"
+        base = f"{stem}-{n}" if len(items) > 1 else stem
         if item.get("b64"):
             blob = _decode(item["b64"])
             if blob:
-                yield Out("blob", blob, meta={"mime_type": "image/jpeg", "filename": name})
+                yield Out("blob", blob, meta={"mime_type": "image/jpeg", "filename": f"{base}.jpg"})
                 continue
         url = item.get("url")
         if not url:
@@ -355,8 +355,10 @@ def files_out(ctx: Ctx, items: list[dict[str, Any]], stem: str) -> Iterator[Out]
         except UseapiError as e:
             yield text(f"File {n} could not be attached: {e} Its link is in file_urls.")
             continue
-        default = "video/mp4" if item["kind"] == "video" else "image/jpeg"
-        yield Out("blob", blob, meta={"mime_type": mime if mime.startswith(("video/", "image/")) else default, "filename": name})
+        if not mime.startswith(("video/", "image/")):
+            mime = "video/mp4" if item["kind"] == "video" else "image/jpeg"
+        ext = "mp4" if item["kind"] == "video" else IMAGE_EXT.get(mime, "jpg")
+        yield Out("blob", blob, meta={"mime_type": mime, "filename": f"{base}.{ext}"})
 
 
 def b64_file(data: Any, key: str, mime: str, filename: str) -> Out:
@@ -375,6 +377,7 @@ def _failure_text(job: dict[str, Any]) -> str:
     error = job.get("error")
     if isinstance(error, dict):
         error = error.get("message")
+    error = str(error).rstrip(".") if error else None
     line = f"The {job.get('type') or 'generation'} job failed: {error or 'no reason given'}."
     if reasons:
         line += " Google's reasons: " + ", ".join(str(r) for r in reasons) + "."
@@ -387,6 +390,8 @@ def _failure_text(job: dict[str, Any]) -> str:
         line += (
             " Google refused the edit because of the speech in the clip. Try a prompt that keeps the dialogue, or a clip without speech."
         )
+    elif job.get("tool") and "PUBLIC_ERROR" in joined:
+        line += " Google's content check refused the text or a picture. Change the prompt or the picture before you send it again."
     elif reasons or "PUBLIC_ERROR" in joined:
         line += " Moderation varies between tries: retry, change the prompt or the reference images, or switch models."
     return line + f" jobid: {job.get('jobid') or job.get('jobId')}"
@@ -436,6 +441,17 @@ def finish_job(ctx: Ctx, answer: Any, p: dict[str, Any], started: float, stem: s
         yield var("jobid", jobid)
         yield var("status", status)
         return
+    result = job.get("response") if isinstance(job.get("response"), dict) else {}
+    if job.get("tool") == "image-extract":
+        yield from layers_out(ctx, job, result, p)
+        return
+    if job.get("tool") == "svg-editor":
+        yield text(_svg_text(result, f"Google Flow made an SVG. jobid: {jobid}"))
+        yield js(slim(job))
+        yield var("jobid", jobid)
+        yield var("status", status)
+        yield from svg_out(ctx, result, p)
+        return
     items = media_items(job)
     good = [i for i in items if i["ok"]]
     kind = "image" if items and items[0]["kind"] == "image" else "video"
@@ -463,6 +479,85 @@ def finish_job(ctx: Ctx, answer: Any, p: dict[str, Any], started: float, stem: s
     yield var("file_urls", [i["url"] for i in good if i.get("url")])
     if P.flag(p, "return_file", True):
         yield from files_out(ctx, good, stem)
+
+
+def _layers(result: dict[str, Any]) -> list[dict[str, Any]]:
+    layers = result.get("layers")
+    return [layer for layer in layers if isinstance(layer, dict)] if isinstance(layers, list) else []
+
+
+def layers_out(ctx: Ctx, job: dict[str, Any], result: dict[str, Any], p: dict[str, Any]) -> Iterator[Out]:
+    """A finished Image Extract job: the layers from back to front, the first one is the background."""
+    layers = _layers(result)
+    lines = [f"Google Flow split the image into {len(layers)} layer(s), from back to front. jobid: {job.get('jobid')}"]
+    for n, layer in enumerate(layers, 1):
+        size = f", {layer['width']}x{layer['height']}" if layer.get("width") and layer.get("height") else ""
+        lines.append(
+            f"{n}. {'background' if n == 1 else 'object'} ({layer.get('mimeType') or 'image'}{size}), media id: {layer.get('mediaGenerationId')}"
+            + (f"\n   url: {layer['url']}" if layer.get("url") else " (link not ready yet: use 'Get media' in a minute)")
+        )
+    if layers:
+        lines.append(
+            "Every layer has the size of the whole image, so they fit when stacked at the same spot. "
+            "Links expire about 6 hours after they are made. 'Get media' gives a fresh one."
+        )
+    else:
+        lines.append("The job finished without layers. Check it with 'Get job status' in a minute.")
+    yield text("\n".join(lines))
+    yield js(slim(job))
+    yield var("jobid", job.get("jobid"))
+    yield var("status", job.get("status"))
+    yield var("media_ids", [layer["mediaGenerationId"] for layer in layers if layer.get("mediaGenerationId")])
+    yield var("file_urls", [layer["url"] for layer in layers if layer.get("url")])
+    if P.flag(p, "return_file", True):
+        yield from files_out(ctx, [{"kind": "image", "url": layer.get("url"), "ok": True} for layer in layers], "google-flow-layer")
+
+
+def _svg_picture(ref: Any) -> str | None:
+    """The finished picture of an SVG has the same id with -image: in place of -svg: (documented on GET /jobs/{jobid})."""
+    return ref.replace("-svg:", "-image:", 1) if isinstance(ref, str) and "-svg:" in ref else None
+
+
+def _svg_text(result: dict[str, Any], first: str) -> str:
+    ref = result.get("mediaGenerationId")
+    if not ref:
+        return f"{first}\nThe SVG is not in the answer yet. Check it with 'Get job status' in a minute."
+    lines = [first, f"svg id: {ref} (pass it to 'Get media' to get the SVG again)"]
+    if _svg_picture(ref):
+        lines.append(f"media id of the finished picture: {_svg_picture(ref)} (pass this one to the other tools)")
+    if result.get("previewUrl"):
+        lines.append(f"picture url, valid about 6 hours: {result['previewUrl']}")
+    lines.append(f"The SVG uses {len(_layers(result))} picture(s). Its lettering is normally live text that can be edited.")
+    return "\n".join(lines)
+
+
+def svg_out(ctx: Ctx, result: dict[str, Any], p: dict[str, Any]) -> Iterator[Out]:
+    """The variables and files of an SVG: the complete .svg with its pictures built in, then the finished picture."""
+    ref, preview = result.get("mediaGenerationId"), result.get("previewUrl")
+    yield var("svg_id", ref)
+    yield var("media_ids", [picture] if (picture := _svg_picture(ref)) else [])
+    yield var("file_urls", [preview] if preview else [])
+    if not P.flag(p, "return_file", True) or not ref:
+        return
+    meta = {"mime_type": "image/svg+xml", "filename": "google-flow.svg"}
+    try:
+        budget = ctx.download_budget()
+        if budget <= 0:
+            raise UseapiError("Dify stops a tool call at 600 seconds.")
+        yield Out("blob", ctx.client.download_svg(ref, max_bytes=MAX_FILE_BYTES, budget=budget), meta=meta)
+    except (UseapiError, FileTooLarge) as e:
+        why = f"it is {e.size // (1024 * 1024)} MB." if isinstance(e, FileTooLarge) else str(e)
+        if result.get("svg"):
+            again = "" if isinstance(e, FileTooLarge) else " 'Get media' with the svg id tries the complete file again."
+            yield text(
+                f"The complete SVG file could not be attached: {why} "
+                f"Attached instead is the SVG with links to its pictures, which work for about 6 hours.{again}"
+            )
+            yield Out("blob", str(result["svg"]).encode("utf-8"), meta=meta)
+        else:
+            yield text(f"The SVG file could not be attached: {why} Try 'Get media' with the svg id in a minute.")
+    if preview:
+        yield from files_out(ctx, [{"kind": "image", "url": preview, "ok": True}], "google-flow-svg-picture")
 
 
 def submit_async(ctx: Ctx, path: str, body: dict[str, Any], p: dict[str, Any]) -> Any:
@@ -670,6 +765,44 @@ def upscale_image(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
     yield blob
 
 
+@tool("extract_layers")
+def extract_layers(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
+    started = ctx.clock()
+    refs = Refs(ctx, p)
+    body: dict[str, Any] = {"mediaGenerationId": _media_id(refs, p, "image", "image_file", "image to split into layers")}
+    P.put(body, "prompt", P.text(p, "prompt"))
+    P.put(body, "email", refs.email)
+    answer = submit_async(ctx, "tools/image-extract", body, p)
+    yield from finish_job(ctx, answer, p, started)
+
+
+@tool("make_svg")
+def make_svg(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
+    started = ctx.clock()
+    prompt = P.text(p, "prompt")
+    if not prompt and not P.items(p, "image") and not P.files(p, "image_file"):
+        raise UseapiError("Give a prompt, an image to rebuild ('image' or 'image_file'), or both.")
+    references = len(P.items(p, "reference_images")) + len(P.files(p, "reference_image_files"))
+    if references and not prompt:
+        raise UseapiError("Reference images need a prompt that says what to do with them.")
+    if references + bool(P.items(p, "image") or P.files(p, "image_file")) > 14:
+        raise UseapiError("One SVG takes at most 14 pictures in all, the image to rebuild included.")
+    refs = Refs(ctx, p)
+    body: dict[str, Any] = {}
+    P.put(body, "prompt", prompt)
+    P.put(body, "aspectRatio", P.text(p, "aspect_ratio"))
+    body.update(
+        gather(
+            refs,
+            p,
+            [("mediaGenerationId", "image", "image_file", 1), ("reference_", "reference_images", "reference_image_files", 14)],
+        )
+    )
+    P.put(body, "email", refs.email)
+    answer = submit_async(ctx, "tools/svg-editor", body, p)
+    yield from finish_job(ctx, answer, p, started)
+
+
 @tool("video_to_gif")
 def video_to_gif(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
     refs = Refs(ctx, p)
@@ -743,6 +876,13 @@ def list_media(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
 def get_media(ctx: Ctx, p: dict[str, Any]) -> Iterator[Out]:
     ref = P.required(p, "media_id")
     data = ctx.get(f"assets/{enc(ref)}")
+    if "-svg:" in ref:
+        result = data if isinstance(data, dict) else {}
+        yield text(_svg_text(result, "The SVG, with fresh links."))
+        yield js(slim(result))
+        yield var("file_url", result.get("previewUrl"))
+        yield from svg_out(ctx, result, p)
+        return
     url = data.get("url") if isinstance(data, dict) else None
     kind = "video" if "-video:" in ref else "image"
     yield text(

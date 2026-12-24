@@ -1,6 +1,6 @@
 # Google Flow，由 useapi.net 提供
 
-**作者：** useapi · **版本：** 0.1.1 · **类型：** 工具 · **源代码：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
+**作者：** useapi · **版本：** 0.1.2 · **类型：** 工具 · **源代码：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **联系方式：** support@useapi.net
 
 在 Dify 的工作流、Chatflow 和 Agent 中使用 Google Flow。用 Veo 3.1 Lite 和 Omni 1.2 Flash 生成带声音的视频，用 Nano Banana 生成图片，延长和编辑视频，超分到最高 4K，转成 GIF，拼接片段，还可以与 Google Flow 智能体对话：这是 Google 自己的创作智能体，会为你规划、编写分镜并生成内容。图片和视频以 Dify 文件形式返回。
 
@@ -15,7 +15,7 @@
 | 方案 | 月费 | Google Flow 积分 | 视频模型 | 其他 | Veo 3.1 Lite 视频（8 秒，720p） |
 |---|---|---|---|---|---|
 | 免费 | $0 | 每天 50 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（最长 10 秒） | Nano Banana 3 仅 1K，思考强度仅限默认值；图片超分到 2K | 每天约 5 个 |
-| Google AI Plus | $4.99 | 每月 200 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（3 到 15 秒） | Omni 1.2 Flash 延长；视频超分到 720p 和 1080p | 每月约 20 个 |
+| Google AI Plus | $4.99 | 每月 200 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（3 到 15 秒） | Omni 1.2 Flash 延长；视频超分到 720p 和 1080p；图片分层和可编辑的 SVG | 每月约 20 个 |
 | Google AI Pro | $19.99 | 每月 1,000 | 同 Google AI Plus | 同 Google AI Plus | 每月约 100 个 |
 | Google AI Ultra $99 | $99.99 | 每月 10,000 | 同 Google AI Plus，另有 4 秒和 6 秒 Veo 3.1 Lite 视频 | 视频超分到 4K，图片超分到 4K 和 8K | 每月约 2,000 个 |
 | Google AI Ultra $199 | $199.99 | 每月 25,000 | 同 Google AI Ultra $99，另有 0 积分的 Veo 3.1 Lite 低优先级（仅方案管理者的账号） | 视频超分到 4K，图片超分到 4K 和 8K | 每月约 5,000 个 |
@@ -56,7 +56,7 @@
 
 ## 工具
 
-共 20 个工具。媒体 ID 形如 `user:12345-email:...-video:<id>`，可作为变量在节点间传递。接口路径相对于 `https://api.useapi.net/v1/google-flow`。
+共 22 个工具。媒体 ID 形如 `user:12345-email:...-video:<id>`，可作为变量在节点间传递。接口路径相对于 `https://api.useapi.net/v1/google-flow`。
 
 | 工具 | 名称 | 接口 |
 |---|---|---|
@@ -69,6 +69,8 @@
 | `upscale_video` | 视频超分 | `POST /videos/upscale` |
 | `generate_image` | 生成图片 | `POST /images` |
 | `upscale_image` | 图片超分 | `POST /images/upscale` |
+| `extract_layers` | 将图片拆分为图层 | `POST /tools/image-extract` |
+| `make_svg` | 制作可编辑的 SVG | `POST /tools/svg-editor` |
 | `video_to_gif` | 视频转 GIF | `POST /videos/gif` |
 | `concatenate_videos` | 拼接视频 | `POST /videos/concatenate` |
 | `upload_image` | 上传图片或视频 | `POST /assets/{email}` |
@@ -82,6 +84,8 @@
 | `agent_list_chats` | 列出 Google Flow 智能体对话 | `GET /agent/chats` |
 
 图片和视频引用可以填媒体 ID，也可以直接附加 Dify 文件（PNG、JPEG、WebP 最大 20 MB，MP4 最大 100 MB）。生成工具返回文本、JSON、变量（`jobid`、`status`、`media_ids`、`file_urls`）和文件；智能体工具返回 `chat_id`、`status`、`reply`。Google 文件链接约 6 小时后过期，“获取媒体”可获取新链接。
+
+“将图片拆分为图层”先返回完整的背景（JPEG），再为每个对象返回一张透明 PNG，每一层都是整张图片的尺寸。“制作可编辑的 SVG”返回一个内含所有图片的 `.svg` 文件和一张成品图，文字可直接编辑；把 `svg_id` 传给“获取媒体”，即可再次获取该 SVG。两者需要付费方案，不消耗积分，通常需要 30 到 100 秒。每个账号每天的次数：Google AI Plus 和 Pro 为图层拆分 30 次、SVG 15 次，Google AI Ultra 为 120 次和 60 次。如果你附加的是图片文件，且部分账号是免费方案，请填写付费方案账号的邮箱。
 
 ## 使用示例
 

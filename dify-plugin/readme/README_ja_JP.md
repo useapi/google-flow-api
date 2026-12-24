@@ -1,6 +1,6 @@
 # Google Flow by useapi.net
 
-**作者：** useapi · **バージョン：** 0.1.1 · **種類：** ツール · **ソース：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **連絡先：** support@useapi.net
+**作者：** useapi · **バージョン：** 0.1.2 · **種類：** ツール · **ソース：** https://github.com/useapi/google-flow-api/tree/main/dify-plugin · **連絡先：** support@useapi.net
 
 Dify のワークフロー、チャットフロー、エージェントから Google Flow を使えます。Veo 3.1 Lite と Omni 1.2 Flash で音声付き動画を作り、Nano Banana で画像を作り、動画の延長や編集、最大 4K へのアップスケール、GIF 変換、クリップの結合ができます。Google Flow エージェント（企画や絵コンテを作り、生成まで行う Google 自身のクリエイティブエージェント）とのチャットも可能です。画像と動画は Dify のファイルとして返ります。
 
@@ -15,7 +15,7 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 | プラン | 月額 | Google Flow クレジット | 動画モデル | その他 | Veo 3.1 Lite 動画（8 秒、720p） |
 |---|---|---|---|---|---|
 | 無料 | $0 | 1 日 50 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（10 秒まで） | Nano Banana 3 は 1K のみ、思考レベルは既定値のみ。画像の 2K アップスケール | 1 日約 5 本 |
-| Google AI Plus | $4.99 | 月 200 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（3〜15 秒） | Omni 1.2 Flash の延長。動画の 720p・1080p アップスケール | 月約 20 本 |
+| Google AI Plus | $4.99 | 月 200 | Veo 3.1 Lite（8 秒）、Omni 1.2 Flash（3〜15 秒） | Omni 1.2 Flash の延長。動画の 720p・1080p アップスケール。画像のレイヤー分割と編集できる SVG | 月約 20 本 |
 | Google AI Pro | $19.99 | 月 1,000 | Google AI Plus と同じ | Google AI Plus と同じ | 月約 100 本 |
 | Google AI Ultra $99 | $99.99 | 月 10,000 | Google AI Plus に加え、4 秒・6 秒の Veo 3.1 Lite | 動画の 4K、画像の 4K・8K アップスケール | 月約 2,000 本 |
 | Google AI Ultra $199 | $199.99 | 月 25,000 | Google AI Ultra $99 に加え、0 クレジットの Veo 3.1 Lite 低優先度（プラン管理者のアカウントのみ） | 動画の 4K、画像の 4K・8K アップスケール | 月約 5,000 本 |
@@ -56,7 +56,7 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 
 ## ツール
 
-20 個のツール。メディア ID は `user:12345-email:...-video:<id>` の形で、変数としてノード間で受け渡せます。エンドポイントは `https://api.useapi.net/v1/google-flow` からの相対パスです。
+22 個のツール。メディア ID は `user:12345-email:...-video:<id>` の形で、変数としてノード間で受け渡せます。エンドポイントは `https://api.useapi.net/v1/google-flow` からの相対パスです。
 
 | ツール | 名前 | エンドポイント |
 |---|---|---|
@@ -69,6 +69,8 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 | `upscale_video` | 動画をアップスケール | `POST /videos/upscale` |
 | `generate_image` | 画像を生成 | `POST /images` |
 | `upscale_image` | 画像をアップスケール | `POST /images/upscale` |
+| `extract_layers` | 画像をレイヤーに分割 | `POST /tools/image-extract` |
+| `make_svg` | 編集できる SVG を作成 | `POST /tools/svg-editor` |
 | `video_to_gif` | 動画を GIF に | `POST /videos/gif` |
 | `concatenate_videos` | 動画を結合 | `POST /videos/concatenate` |
 | `upload_image` | 画像・動画をアップロード | `POST /assets/{email}` |
@@ -82,6 +84,8 @@ Dify のワークフロー、チャットフロー、エージェントから Go
 | `agent_list_chats` | Google Flow エージェントのチャット一覧 | `GET /agent/chats` |
 
 画像・動画の参照には、メディア ID か Dify のファイル（PNG・JPEG・WebP は 20 MB、MP4 は 100 MB まで）を指定できます。生成ツールはテキスト、JSON、変数（`jobid`・`status`・`media_ids`・`file_urls`）、ファイルを返し、エージェントツールは `chat_id`・`status`・`reply` を返します。Google のファイルリンクは約 6 時間で失効します。「メディアを取得」で新しいリンクを得られます。
+
+「画像をレイヤーに分割」は、最初に欠けのない背景（JPEG）、続いて対象ごとの透過 PNG を返します。どのレイヤーも画像全体のサイズです。「編集できる SVG を作成」は、画像をすべて埋め込んだ `.svg` ファイルと完成画像を返し、文字はそのまま編集できます。`svg_id` を「メディアを取得」に渡すと、SVG をもう一度取得できます。どちらも有料プランが必要で、クレジットは消費せず、通常 30〜100 秒かかります。1 アカウントの 1 日の回数は、Google AI Plus と Pro でレイヤー 30 回・SVG 15 回、Google AI Ultra で 120 回・60 回です。画像ファイルを添付する場合、無料プランのアカウントもあるときは、有料プランのアカウントのメールを指定してください。
 
 ## 使用例
 

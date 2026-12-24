@@ -396,10 +396,10 @@ parameters:
     ja_JP: ファイルを添付
     pt_BR: Anexar os arquivos
   human_description:
-    en_US: Download the finished images or videos and return them as files (up to 150 MB each).
-    zh_Hans: 下载生成的图片或视频并作为文件返回（每个最大 150 MB）。
-    ja_JP: 完成した画像や動画をダウンロードしてファイルとして返します（各 150 MB まで）。
-    pt_BR: Baixa as imagens ou vídeos prontos e retorna como arquivos (até 150 MB cada).
+    en_US: Download the finished images or videos and return them as files (up to 50 MB each).
+    zh_Hans: 下载生成的图片或视频并作为文件返回（每个最大 50 MB）。
+    ja_JP: 完成した画像や動画をダウンロードしてファイルとして返します（各 50 MB まで）。
+    pt_BR: Baixa as imagens ou vídeos prontos e retorna como arquivos (até 50 MB cada).
   form: form
   default: true
 - name: reply_url

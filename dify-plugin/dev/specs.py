@@ -120,12 +120,12 @@ JOBID = param(
     "string",
     L("Job ID", "任务 ID", "ジョブ ID", "ID do job"),
     L(
-        "The jobid returned by a video or image generation.",
-        "视频或图片生成返回的任务 ID（jobid）。",
-        "動画または画像の生成で返された jobid。",
-        "O jobid retornado por uma geração de vídeo ou imagem.",
+        "The jobid returned by a video, image, layer or SVG tool.",
+        "视频、图片、图层或 SVG 工具返回的任务 ID（jobid）。",
+        "動画、画像、レイヤー、SVG のツールで返された jobid。",
+        "O jobid retornado por uma ferramenta de vídeo, imagem, camadas ou SVG.",
     ),
-    "The jobid from Generate video, Extend video, Upscale video or Generate image, e.g. j1117...-u12345-email:john@gmail.com-bot:google-flow.",
+    "The jobid from Generate video, Extend video, Upscale video, Generate image, Split image into layers or Make an editable SVG, e.g. j1117...-u12345-email:john@gmail.com-bot:google-flow.",
     required=True,
 )
 
@@ -168,10 +168,10 @@ def RETURN_FILE(default: bool = True) -> dict[str, Any]:
         "boolean",
         L("Attach the files", "附加文件", "ファイルを添付", "Anexar os arquivos"),
         L(
-            "Download the finished images or videos and return them as files (up to 150 MB each).",
-            "下载生成的图片或视频并作为文件返回（每个最大 150 MB）。",
-            "完成した画像や動画をダウンロードしてファイルとして返します（各 150 MB まで）。",
-            "Baixa as imagens ou vídeos prontos e retorna como arquivos (até 150 MB cada).",
+            "Download the finished images or videos and return them as files (up to 50 MB each).",
+            "下载生成的图片或视频并作为文件返回（每个最大 50 MB）。",
+            "完成した画像や動画をダウンロードしてファイルとして返します（各 50 MB まで）。",
+            "Baixa as imagens ou vídeos prontos e retorna como arquivos (até 50 MB cada).",
         ),
         form="form",
         default=default,
@@ -368,6 +368,17 @@ IMAGE_ID = [
     ),
 ]
 
+
+
+def IMAGE_IN(what: str) -> list[dict[str, Any]]:
+    """The same two parameters as IMAGE_ID, for a tool that does something else with the image."""
+    by_id, by_file = IMAGE_ID
+    return [
+        by_id | {"llm_description": f"Media id of the {what}, e.g. user:12345-email:...-image:... (give this or image_file)."},
+        by_file | {"llm_description": f"Optional image file: the {what}, used when image is empty."},
+    ]
+
+
 CHAT_ID = param(
     "chat_id",
     "string",
@@ -401,6 +412,7 @@ GEN_OUTPUT = {
     "media_ids": {"type": "array", "items": {"type": "string"}},
     "file_urls": {"type": "array", "items": {"type": "string"}},
 }
+SVG_OUTPUT = GEN_OUTPUT | {"svg_id": {"type": "string"}}
 CHAT_OUTPUT = {
     "chat_id": {"type": "string"},
     "status": {"type": "string"},
@@ -473,6 +485,7 @@ ASPECT_IMAGE = [
         ),
     ),
 ]
+ASPECT_SVG = ASPECT_IMAGE[:-1]  # every ratio but auto
 THINKING = [
     opt("high", L("High", "高", "高", "Alto")),
     opt("medium", L("Medium", "中", "中", "Médio")),
@@ -595,14 +608,14 @@ tool(
     "get_job",
     L("Get job status", "获取任务状态", "ジョブの状態を取得", "Ver status do job"),
     L(
-        "Check a video or image job, optionally wait for it, and return its images or videos as files.",
-        "查询视频或图片任务，可选择等待完成，并以文件返回图片或视频。",
-        "動画または画像のジョブを確認し、必要なら完了まで待って画像や動画をファイルで返します。",
-        "Consulta um job de vídeo ou imagem, opcionalmente aguarda e retorna as imagens ou vídeos como arquivos.",
+        "Check a video, image, layer or SVG job, optionally wait for it, and return its files.",
+        "查询视频、图片、图层或 SVG 任务，可选择等待完成，并返回文件。",
+        "動画、画像、レイヤー、SVG のジョブを確認し、必要なら完了まで待ってファイルを返します。",
+        "Consulta um job de vídeo, imagem, camadas ou SVG, opcionalmente aguarda e retorna os arquivos.",
     ),
     "Get a Google Flow job by jobid. Returns its status; when completed, the media ids, the links and the files. Use it when a generation is still running.",
     [JOBID, WAIT, MAX_WAIT(120), RETURN_FILE()],
-    GEN_OUTPUT,
+    SVG_OUTPUT,
 )
 
 # --- generation
@@ -946,6 +959,85 @@ tool(
 )
 
 tool(
+    "extract_layers",
+    L("Split image into layers", "将图片拆分为图层", "画像をレイヤーに分割", "Separar imagem em camadas"),
+    L(
+        "Split an image into a clean background and one transparent PNG per object, with Image Extract from Google Flow Tools. Needs Google AI Plus or higher. Uses no Google Flow credits.",
+        "使用 Google Flow Tools 的 Image Extract，将图片拆分为干净的背景和每个对象各一张透明 PNG。需要 Google AI Plus 或更高方案。不消耗 Google Flow 积分。",
+        "Google Flow Tools の Image Extract で、画像をきれいな背景と、対象ごとの透過 PNG に分割します。Google AI Plus 以上のプランが必要です。Google Flow クレジットは消費しません。",
+        "Separa uma imagem em um fundo limpo e um PNG transparente por objeto, com o Image Extract do Google Flow Tools. Exige Google AI Plus ou superior. Não gasta créditos do Google Flow.",
+    ),
+    "Split an image into layers with Google Flow's Image Extract: a complete background plus one transparent PNG for each object, all in the size of the whole image, from back to front. Use it to cut out objects or to get a background without them. Needs a Google AI Plus plan or higher, uses no Google Flow credits, has a daily limit per account. Waits up to max_wait, else returns a jobid for get_job.",
+    [
+        *IMAGE_IN("image to split into layers"),
+        param(
+            "prompt",
+            "string",
+            L("What to separate", "要分离的内容", "分けるもの", "O que separar"),
+            L(
+                "Optional. Say which objects get their own layer. Empty: Google decides.",
+                "可选。说明哪些对象需要单独成为图层。留空则由 Google 决定。",
+                "任意。どの対象を別のレイヤーにするかを書きます。空欄なら Google が決めます。",
+                "Opcional. Diga quais objetos ganham uma camada própria. Vazio: o Google decide.",
+            ),
+            "Optional. Which objects should get a layer of their own, in plain words. Leave empty to let Google decide.",
+        ),
+        EMAIL(),
+        WAIT,
+        MAX_WAIT(120),
+        RETURN_FILE(),
+        REPLY_URL,
+    ],
+    GEN_OUTPUT,
+)
+
+tool(
+    "make_svg",
+    L("Make an editable SVG", "制作可编辑的 SVG", "編集できる SVG を作成", "Criar um SVG editável"),
+    L(
+        "Make a poster, card or drawing as an SVG file with text you can edit, or rebuild an image as one, with the SVG Editor from Google Flow Tools. Needs Google AI Plus or higher. Uses no Google Flow credits.",
+        "使用 Google Flow Tools 的 SVG Editor，将海报、卡片或图画制作成文字可编辑的 SVG 文件，或把现有图片重建为 SVG。需要 Google AI Plus 或更高方案。不消耗 Google Flow 积分。",
+        "Google Flow Tools の SVG Editor で、文字を編集できる SVG ファイルのポスター、カード、イラストを作成するか、既存の画像を SVG に作り直します。Google AI Plus 以上のプランが必要です。Google Flow クレジットは消費しません。",
+        "Cria um pôster, cartão ou desenho como arquivo SVG com texto editável, ou refaz uma imagem como SVG, com o SVG Editor do Google Flow Tools. Exige Google AI Plus ou superior. Não gasta créditos do Google Flow.",
+    ),
+    "Make an SVG with Google Flow's SVG Editor, from a prompt, from an image, or both. Lettering stays live text and photos become separate pictures inside the SVG. Returns the complete .svg file, a picture of it, and svg_id. Needs a Google AI Plus plan or higher, uses no Google Flow credits, has a daily limit per account. Waits up to max_wait, else returns a jobid for get_job.",
+    [
+        param(
+            "prompt",
+            "string",
+            L("Prompt", "提示词", "プロンプト", "Prompt"),
+            L(
+                "What to make, or what to change on the image. Can be empty when you give an image: it is then rebuilt as it is.",
+                "要制作的内容，或要对图片做的修改。提供图片时可留空，此时按原样重建。",
+                "作るもの、または画像に加える変更。画像を指定した場合は空欄でもよく、そのままの内容で作り直します。",
+                "O que criar, ou o que mudar na imagem. Pode ficar vazio quando você dá uma imagem: ela é refeita como está.",
+            ),
+            "What to make (say the exact words of any lettering), or what to change on the image. Optional when an image is given. For a drawing made only of shapes, ask for a flat drawing in a few solid colors with no photo.",
+        ),
+        *IMAGE_IN("image to rebuild as an SVG"),
+        select(
+            "aspect_ratio",
+            L("Aspect ratio", "画面比例", "アスペクト比", "Proporção"),
+            L(
+                "Default: 16:9, or the shape of the image you give.",
+                "默认 16:9；提供图片时与图片形状相同。",
+                "既定は 16:9。画像を指定した場合はその画像の形です。",
+                "Padrão: 16:9, ou o formato da imagem que você dá.",
+            ),
+            ASPECT_SVG,
+        ),
+        REFERENCE_IMAGES(14) | {"llm_description": "Optional media ids of reference images, separated by new lines or commas. Up to 14, or 13 when an image is given too. Needs a prompt that says what to do with them."},
+        REFERENCE_IMAGE_FILES(14),
+        EMAIL(),
+        WAIT,
+        MAX_WAIT(120),
+        RETURN_FILE(),
+        REPLY_URL,
+    ],
+    SVG_OUTPUT,
+)
+
+tool(
     "video_to_gif",
     L("Video to GIF", "视频转 GIF", "動画を GIF に", "Vídeo para GIF"),
     L(
@@ -1051,29 +1143,34 @@ tool(
     "get_media",
     L("Get media", "获取媒体", "メディアを取得", "Obter mídia"),
     L(
-        "Get a fresh link (valid about 6 hours) for an image or video, and optionally the file.",
-        "获取图片或视频的新链接（约 6 小时有效），可选返回文件。",
-        "画像や動画の新しいリンク（約 6 時間有効）を取得し、必要ならファイルも返します。",
-        "Obtém um link novo (válido por cerca de 6 horas) de uma imagem ou vídeo e, se quiser, o arquivo.",
+        "Get a fresh link (valid about 6 hours) for an image, video or SVG, and optionally the file.",
+        "获取图片、视频或 SVG 的新链接（约 6 小时有效），可选返回文件。",
+        "画像、動画、SVG の新しいリンク（約 6 時間有効）を取得し、必要ならファイルも返します。",
+        "Obtém um link novo (válido por cerca de 6 horas) de uma imagem, vídeo ou SVG e, se quiser, o arquivo.",
     ),
-    "Get a fresh signed link for a Google Flow image or video by media id. Links expire about 6 hours after they are made.",
+    "Get a fresh signed link for a Google Flow image or video by media id. Links expire about 6 hours after they are made. With an svg id it returns the complete .svg file and a picture of it.",
     [
         param(
             "media_id",
             "string",
             L("Media ID", "媒体 ID", "メディア ID", "ID de mídia"),
             L(
-                "The media id of an image or video.",
-                "图片或视频的媒体 ID。",
-                "画像または動画のメディア ID。",
-                "O ID de mídia de uma imagem ou vídeo.",
+                "The media id of an image or video, or the svg_id of an SVG.",
+                "图片或视频的媒体 ID，或 SVG 的 svg_id。",
+                "画像または動画のメディア ID、または SVG の svg_id。",
+                "O ID de mídia de uma imagem ou vídeo, ou o svg_id de um SVG.",
             ),
-            "The media id, e.g. user:12345-email:...-video:...",
+            "The media id, e.g. user:12345-email:...-video:..., or an svg_id, e.g. user:12345-email:...-svg:...",
             required=True,
         ),
         RETURN_FILE(),
     ],
-    {"file_url": {"type": "string"}},
+    {
+        "file_url": {"type": "string"},
+        "svg_id": {"type": "string"},
+        "media_ids": {"type": "array", "items": {"type": "string"}},
+        "file_urls": {"type": "array", "items": {"type": "string"}},
+    },
 )
 
 tool(
