@@ -53,7 +53,7 @@ Edit `prompts.json` in each folder to queue your own prompts. Every supported pa
 
 [![Google Flow MCP connector](https://glama.ai/mcp/connectors/net.useapi/google-flow/badges/score.svg)](https://glama.ai/mcp/connectors/net.useapi/google-flow)
 
-useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for Google Flow, so an AI assistant such as Claude Code, Cursor or VS Code Copilot can use it on your Google Flow account. It has 14 tools: chat with Google Flow Agent, attach images, a video, voices and characters, answer its requests to spend credits, manage chats, set the project's approval mode, instructions and default models, list the account's characters, voices, images and videos, upload images, split an image into layers, and make or change an SVG with editable text. Nothing to install or run locally.
+useapi.net also runs a hosted [Model Context Protocol](https://modelcontextprotocol.io) server for Google Flow, so an AI assistant such as Claude Code, Cursor or VS Code Copilot can use it on your Google Flow account. It has 20 tools: make videos and images, extend and upscale videos, upscale images, chat with Google Flow Agent, attach images, a video, voices and characters, answer its requests to spend credits, manage chats, set the project's approval mode, instructions and default models, list the account's characters, voices, images and videos, upload images, split an image into layers, and make or change an SVG with editable text. The video tools can spend Google Flow credits as soon as your assistant calls them, so let your app ask you before each call. Nothing to install or run locally.
 
 - Endpoint: `https://api.useapi.net/v1/google-flow/mcp`
 - Transport: Streamable HTTP
